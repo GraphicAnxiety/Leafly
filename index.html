@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#1a2e1a">
+<title>Leafy — Plant Care</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f1f0f;
+    --surface: #172517;
+    --surface2: #1e301e;
+    --accent: #7ec850;
+    --accent2: #b5e87a;
+    --muted: #4a6b3a;
+    --text: #e8f0e0;
+    --text2: #9ab88a;
+    --danger: #e07060;
+    --warn: #e8b84b;
+    --water: #5ab4e0;
+    --border: rgba(126,200,80,0.15);
+    --glow: rgba(126,200,80,0.25);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100dvh;
+    overflow-x: hidden;
+  }
+
+  /* NOISE TEXTURE */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 999;
+    opacity: 0.4;
+  }
+
+  /* SCREENS */
+  .screen { display: none; min-height: 100dvh; flex-direction: column; animation: fadeUp 0.35s ease; }
+  .screen.active { display: flex; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* HEADER */
+  .header {
+    padding: 52px 24px 20px;
+    background: linear-gradient(to bottom, var(--bg), transparent);
+    position: sticky; top: 0; z-index: 10;
+  }
+  .header-row { display: flex; align-items: center; justify-content: space-between; }
+  .logo { font-family: 'Playfair Display', serif; font-size: 28px; letter-spacing: -0.5px; color: var(--accent2); }
+  .logo span { font-style: italic; color: var(--accent); }
+  .icon-btn {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--surface2); border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; font-size: 20px; transition: all 0.2s;
+  }
+  .icon-btn:active { transform: scale(0.92); background: var(--surface); }
+
+  /* HOME SCREEN */
+  .hero-section { padding: 0 24px 24px; }
+  .greeting { font-family: 'Playfair Display', serif; font-size: 22px; color: var(--text2); font-style: italic; }
+  .big-stat { font-size: 56px; font-weight: 300; color: var(--accent2); line-height: 1; }
+  .big-label { font-size: 13px; color: var(--text2); letter-spacing: 0.1em; text-transform: uppercase; margin-top: 4px; }
+
+  .today-strip {
+    margin: 0 16px 24px;
+    background: linear-gradient(135deg, #1a3520 0%, #0f2a18 100%);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 18px 20px;
+    position: relative;
+    overflow: hidden;
+  }
+  .today-strip::after {
+    content: '💧';
+    position: absolute; right: 20px; top: 50%; transform: translateY(-50%);
+    font-size: 40px; opacity: 0.15;
+  }
+  .today-title { font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--text2); margin-bottom: 6px; }
+  .today-plants { font-size: 18px; font-weight: 500; color: var(--text); }
+  .today-count { display: inline-block; background: var(--accent); color: var(--bg); border-radius: 20px; padding: 2px 10px; font-size: 13px; font-weight: 500; margin-left: 8px; }
+
+  /* SECTION TITLES */
+  .section-header { display: flex; align-items: center; justify-content: space-between; padding: 0 24px; margin-bottom: 14px; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: 20px; color: var(--text); }
+  .see-all { font-size: 12px; color: var(--accent); letter-spacing: 0.05em; cursor: pointer; }
+
+  /* PLANT GRID */
+  .plant-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding: 0 16px 100px; }
+  .plant-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 16px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .plant-card:active { transform: scale(0.97); }
+  .plant-card.needs-water { border-color: rgba(90,180,224,0.4); }
+  .plant-card.overdue { border-color: rgba(224,112,96,0.5); }
+
+  .plant-emoji { font-size: 40px; margin-bottom: 10px; display: block; }
+  .plant-name { font-weight: 500; font-size: 14px; color: var(--text); margin-bottom: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .plant-species { font-size: 11px; color: var(--text2); font-style: italic; margin-bottom: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .water-badge {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 11px; border-radius: 20px; padding: 4px 9px;
+    font-weight: 500;
+  }
+  .water-badge.ok { background: rgba(126,200,80,0.15); color: var(--accent2); }
+  .water-badge.soon { background: rgba(232,184,75,0.15); color: var(--warn); }
+  .water-badge.now { background: rgba(90,180,224,0.2); color: var(--water); }
+  .water-badge.late { background: rgba(224,112,96,0.15); color: var(--danger); }
+
+  .plant-card .card-actions {
+    position: absolute; top: 10px; right: 10px;
+    display: flex; gap: 6px;
+  }
+  .mini-btn {
+    width: 30px; height: 30px; border-radius: 50%;
+    background: rgba(255,255,255,0.06);
+    border: none; cursor: pointer; display: flex; align-items: center; justify-content: center;
+    font-size: 14px; transition: background 0.2s;
+  }
+  .mini-btn:active { background: rgba(255,255,255,0.12); }
+
+  /* BOTTOM NAV */
+  .bottom-nav {
+    position: fixed; bottom: 0; left: 0; right: 0;
+    background: rgba(15,31,15,0.92);
+    backdrop-filter: blur(20px);
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-around;
+    padding: 12px 8px calc(12px + env(safe-area-inset-bottom));
+    z-index: 100;
+  }
+  .nav-item {
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+    cursor: pointer; padding: 6px 16px; border-radius: 14px;
+    transition: all 0.2s; flex: 1;
+  }
+  .nav-item.active { background: rgba(126,200,80,0.12); }
+  .nav-icon { font-size: 22px; }
+  .nav-label { font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text2); }
+  .nav-item.active .nav-label { color: var(--accent); }
+
+  .nav-add {
+    width: 52px; height: 52px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px; cursor: pointer; flex-shrink: 0;
+    box-shadow: 0 4px 20px var(--glow);
+    transition: transform 0.2s, box-shadow 0.2s;
+    border: none;
+  }
+  .nav-add:active { transform: scale(0.93); box-shadow: 0 2px 10px var(--glow); }
+
+  /* DETAIL SCREEN */
+  .detail-hero {
+    height: 240px;
+    background: linear-gradient(135deg, var(--surface2) 0%, #0a1f0a 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 100px;
+    position: relative;
+    border-bottom: 1px solid var(--border);
+  }
+  .detail-hero .back-btn {
+    position: absolute; top: 52px; left: 20px;
+    width: 40px; height: 40px; border-radius: 50%;
+    background: rgba(0,0,0,0.4); backdrop-filter: blur(10px);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; cursor: pointer; border: 1px solid var(--border);
+  }
+  .detail-hero .edit-btn {
+    position: absolute; top: 52px; right: 20px;
+    background: rgba(0,0,0,0.4); backdrop-filter: blur(10px);
+    border: 1px solid var(--border); border-radius: 20px;
+    padding: 8px 16px; font-size: 13px; color: var(--accent); cursor: pointer;
+  }
+
+  .detail-body { padding: 24px; flex: 1; overflow-y: auto; padding-bottom: 40px; }
+  .detail-name { font-family: 'Playfair Display', serif; font-size: 30px; color: var(--text); }
+  .detail-species { font-size: 14px; color: var(--text2); font-style: italic; margin: 4px 0 20px; }
+
+  .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 24px; }
+  .info-tile {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 14px;
+  }
+  .info-tile-icon { font-size: 22px; margin-bottom: 6px; }
+  .info-tile-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text2); }
+  .info-tile-value { font-size: 15px; font-weight: 500; color: var(--text); margin-top: 2px; }
+
+  .section-block { margin-bottom: 24px; }
+  .section-block-title { font-family: 'Playfair Display', serif; font-size: 17px; color: var(--accent2); margin-bottom: 10px; }
+  .notes-text {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 16px;
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--text2);
+  }
+
+  .water-btn-big {
+    width: 100%;
+    background: linear-gradient(135deg, var(--water), #3d8fc7);
+    border: none; border-radius: 18px;
+    padding: 18px; font-size: 16px; font-weight: 500;
+    color: white; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px;
+    box-shadow: 0 4px 20px rgba(90,180,224,0.3);
+    transition: all 0.2s; margin-bottom: 12px;
+  }
+  .water-btn-big:active { transform: scale(0.98); opacity: 0.9; }
+
+  .history-list { display: flex; flex-direction: column; gap: 8px; }
+  .history-item {
+    display: flex; align-items: center; gap: 12px;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 12px 14px;
+  }
+  .history-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--water); flex-shrink: 0; }
+  .history-date { font-size: 13px; color: var(--text); flex: 1; }
+  .history-ago { font-size: 11px; color: var(--text2); }
+
+  /* ADD/EDIT FORM */
+  .form-screen { background: var(--bg); }
+  .form-header { padding: 52px 24px 16px; display: flex; align-items: center; gap: 16px; }
+  .form-title { font-family: 'Playfair Display', serif; font-size: 24px; flex: 1; }
+
+  .form-body { padding: 0 24px 100px; overflow-y: auto; }
+  .emoji-picker-row { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-bottom: 24px; }
+  .emoji-opt {
+    aspect-ratio: 1; border-radius: 12px;
+    background: var(--surface); border: 2px solid transparent;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; cursor: pointer; transition: all 0.15s;
+  }
+  .emoji-opt.selected { border-color: var(--accent); background: rgba(126,200,80,0.12); }
+  .emoji-opt:active { transform: scale(0.9); }
+
+  .field { margin-bottom: 18px; }
+  .field label { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text2); margin-bottom: 8px; }
+  .field input, .field textarea, .field select {
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 16px;
+    font-size: 15px;
+    color: var(--text);
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.2s;
+    -webkit-appearance: none;
+  }
+  .field input:focus, .field textarea:focus, .field select:focus {
+    border-color: var(--accent);
+  }
+  .field textarea { resize: none; height: 100px; line-height: 1.6; }
+  .field select option { background: #1a2e1a; }
+
+  .freq-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .freq-btn {
+    padding: 12px 6px; border-radius: 14px;
+    background: var(--surface); border: 2px solid var(--border);
+    color: var(--text2); font-size: 13px; font-weight: 500;
+    cursor: pointer; text-align: center; transition: all 0.15s;
+    font-family: inherit;
+  }
+  .freq-btn.selected { border-color: var(--accent); color: var(--accent); background: rgba(126,200,80,0.1); }
+
+  .save-btn {
+    width: 100%; padding: 18px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    border: none; border-radius: 18px;
+    font-size: 16px; font-weight: 500; color: var(--bg);
+    cursor: pointer; margin-top: 8px; font-family: inherit;
+    box-shadow: 0 4px 20px var(--glow);
+    transition: all 0.2s;
+  }
+  .save-btn:active { transform: scale(0.98); opacity: 0.9; }
+
+  /* SCHEDULE SCREEN */
+  .schedule-list { padding: 0 16px 100px; display: flex; flex-direction: column; gap: 12px; }
+  .schedule-day { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; }
+  .schedule-day-header { padding: 14px 18px; display: flex; align-items: center; justify-content: space-between; }
+  .schedule-day-name { font-family: 'Playfair Display', serif; font-size: 17px; }
+  .schedule-day-count { font-size: 12px; color: var(--text2); }
+  .schedule-plant-row { padding: 12px 18px; display: flex; align-items: center; gap: 12px; border-top: 1px solid var(--border); }
+  .schedule-emoji { font-size: 26px; }
+  .schedule-info { flex: 1; }
+  .schedule-plant-name { font-size: 14px; font-weight: 500; }
+  .schedule-time { font-size: 12px; color: var(--text2); margin-top: 2px; }
+  .water-tick {
+    width: 34px; height: 34px; border-radius: 50%;
+    background: var(--surface2); border: 2px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; cursor: pointer; transition: all 0.2s;
+  }
+  .water-tick.done { background: rgba(90,180,224,0.15); border-color: var(--water); }
+
+  /* TIPS SCREEN */
+  .tips-scroll { padding: 0 16px 100px; display: flex; flex-direction: column; gap: 14px; }
+  .tip-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 20px;
+    position: relative; overflow: hidden;
+  }
+  .tip-card::before {
+    content: attr(data-emoji);
+    position: absolute; right: 16px; top: 50%; transform: translateY(-50%);
+    font-size: 50px; opacity: 0.12;
+  }
+  .tip-tag { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 8px; }
+  .tip-title { font-family: 'Playfair Display', serif; font-size: 18px; margin-bottom: 6px; }
+  .tip-text { font-size: 13px; line-height: 1.7; color: var(--text2); }
+
+  /* TOAST */
+  .toast {
+    position: fixed; bottom: 100px; left: 50%; transform: translateX(-50%) translateY(20px);
+    background: var(--accent); color: var(--bg);
+    padding: 10px 20px; border-radius: 30px; font-size: 14px; font-weight: 500;
+    opacity: 0; transition: all 0.3s; z-index: 200; pointer-events: none; white-space: nowrap;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* EMPTY STATE */
+  .empty-state { text-align: center; padding: 60px 40px; }
+  .empty-emoji { font-size: 64px; margin-bottom: 16px; }
+  .empty-title { font-family: 'Playfair Display', serif; font-size: 22px; margin-bottom: 8px; }
+  .empty-sub { font-size: 14px; color: var(--text2); line-height: 1.6; }
+
+  /* PROGRESS BAR */
+  .progress-bar-wrap { background: var(--surface2); border-radius: 4px; height: 4px; margin-top: 10px; overflow: hidden; }
+  .progress-bar-fill { height: 100%; background: linear-gradient(to right, var(--accent), var(--accent2)); border-radius: 4px; transition: width 0.5s; }
+
+  /* STREAK BADGE */
+  .streak-bar { display: flex; gap: 8px; padding: 0 24px 20px; }
+  .streak-tile {
+    flex: 1; background: var(--surface); border: 1px solid var(--border);
+    border-radius: 16px; padding: 12px 10px; text-align: center;
+  }
+  .streak-num { font-size: 22px; font-weight: 300; color: var(--accent2); }
+  .streak-lbl { font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text2); margin-top: 2px; }
+
+  /* NOTIFICATION PERMISSION */
+  .notif-banner {
+    margin: 0 16px 16px;
+    background: linear-gradient(135deg, rgba(90,180,224,0.1), rgba(90,180,224,0.05));
+    border: 1px solid rgba(90,180,224,0.25);
+    border-radius: 16px; padding: 14px 16px;
+    display: flex; align-items: center; gap: 12px; cursor: pointer;
+  }
+  .notif-icon { font-size: 24px; }
+  .notif-text { flex: 1; font-size: 13px; color: var(--text2); line-height: 1.5; }
+  .notif-text strong { color: var(--water); display: block; font-size: 14px; margin-bottom: 2px; }
+  .notif-arrow { color: var(--water); font-size: 18px; }
+</style>
+</head>
+<body>
+
+<!-- HOME SCREEN -->
+<div class="screen active" id="screen-home">
+  <div class="header">
+    <div class="header-row">
+      <div class="logo">Lea<span>fy</span> 🌿</div>
+      <div class="icon-btn" onclick="showTips()">💡</div>
+    </div>
+  </div>
+
+  <div class="hero-section">
+    <div class="greeting">Good to see you,</div>
+    <div style="display:flex;align-items:baseline;gap:12px;margin-top:4px;">
+      <div class="big-stat" id="plant-count">0</div>
+      <div>
+        <div style="font-size:20px;color:var(--text);">plants</div>
+        <div class="big-label">in your garden</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="notif-banner" class="notif-banner" onclick="requestNotifications()" style="display:none;">
+    <div class="notif-icon">🔔</div>
+    <div class="notif-text">
+      <strong>Enable Watering Reminders</strong>
+      Get notified when your plants need water
+    </div>
+    <div class="notif-arrow">›</div>
+  </div>
+
+  <div id="today-strip" class="today-strip" style="margin:0 16px 24px;">
+    <div class="today-title">💧 Needs water today</div>
+    <div class="today-plants" id="today-list">All plants are happy!</div>
+  </div>
+
+  <div class="streak-bar" id="streak-bar">
+    <div class="streak-tile">
+      <div class="streak-num" id="stat-total">0</div>
+      <div class="streak-lbl">Plants</div>
+    </div>
+    <div class="streak-tile">
+      <div class="streak-num" id="stat-watered">0</div>
+      <div class="streak-lbl">Watered Today</div>
+    </div>
+    <div class="streak-tile">
+      <div class="streak-num" id="stat-streak">🔥0</div>
+      <div class="streak-lbl">Day Streak</div>
+    </div>
+  </div>
+
+  <div class="section-header">
+    <div class="section-title">My Plants</div>
+    <div class="see-all" onclick="showSchedule()">View Schedule →</div>
+  </div>
+
+  <div class="plant-grid" id="plant-grid"></div>
+</div>
+
+<!-- PLANT DETAIL SCREEN -->
+<div class="screen" id="screen-detail">
+  <div class="detail-hero" id="detail-hero">
+    <div class="back-btn" onclick="showHome()">←</div>
+    <div id="detail-emoji" style="font-size:90px;"></div>
+    <div class="edit-btn" onclick="editCurrentPlant()">Edit</div>
+  </div>
+  <div class="detail-body">
+    <div id="detail-name" class="detail-name"></div>
+    <div id="detail-species" class="detail-species"></div>
+    <div class="info-grid" id="detail-info-grid"></div>
+    <div class="section-block">
+      <div class="section-block-title">Notes & Care</div>
+      <div class="notes-text" id="detail-notes">No notes added yet.</div>
+    </div>
+    <button class="water-btn-big" onclick="waterCurrentPlant()">
+      💧 Water Now
+    </button>
+    <div class="section-block">
+      <div class="section-block-title">Watering History</div>
+      <div class="history-list" id="detail-history"></div>
+    </div>
+    <div style="height:40px;"></div>
+  </div>
+</div>
+
+<!-- ADD/EDIT PLANT SCREEN -->
+<div class="screen" id="screen-form">
+  <div class="form-header">
+    <div class="icon-btn" id="form-back-btn" onclick="showHome()">←</div>
+    <div class="form-title" id="form-title">Add a Plant</div>
+  </div>
+  <div class="form-body">
+    <div class="emoji-picker-row" id="emoji-picker">
+      🪴🌵🌱🌿🍃🌾🌳🌲🌴🌺🌸🌹🌻🌼💐🍀🌍🌊🍄🦋🦜🌙⭐✨🎋🎍🪷🍁
+    </div>
+    <div class="field">
+      <label>Plant Name *</label>
+      <input type="text" id="f-name" placeholder="e.g. My Monstera" />
+    </div>
+    <div class="field">
+      <label>Species / Type</label>
+      <input type="text" id="f-species" placeholder="e.g. Monstera deliciosa" />
+    </div>
+    <div class="field">
+      <label>Watering Frequency</label>
+      <div class="freq-grid" id="freq-grid">
+        <button class="freq-btn" data-days="1" onclick="selectFreq(this)">Daily</button>
+        <button class="freq-btn selected" data-days="3" onclick="selectFreq(this)">Every 3 days</button>
+        <button class="freq-btn" data-days="7" onclick="selectFreq(this)">Weekly</button>
+        <button class="freq-btn" data-days="10" onclick="selectFreq(this)">Every 10 days</button>
+        <button class="freq-btn" data-days="14" onclick="selectFreq(this)">Biweekly</button>
+        <button class="freq-btn" data-days="30" onclick="selectFreq(this)">Monthly</button>
+      </div>
+    </div>
+    <div class="field">
+      <label>Sunlight</label>
+      <select id="f-sun">
+        <option value="Full Sun ☀️">Full Sun ☀️</option>
+        <option value="Partial Sun 🌤">Partial Sun 🌤</option>
+        <option value="Indirect Light 💡" selected>Indirect Light 💡</option>
+        <option value="Low Light 🌑">Low Light 🌑</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Location</label>
+      <input type="text" id="f-location" placeholder="e.g. Living room windowsill" />
+    </div>
+    <div class="field">
+      <label>Notes & Care Tips</label>
+      <textarea id="f-notes" placeholder="Add anything you want to remember about this plant..."></textarea>
+    </div>
+    <button class="save-btn" onclick="savePlant()">Save Plant 🌿</button>
+  </div>
+</div>
+
+<!-- SCHEDULE SCREEN -->
+<div class="screen" id="screen-schedule">
+  <div class="header">
+    <div class="header-row">
+      <div class="logo">Schedule</div>
+      <div class="icon-btn" onclick="showHome()">🏠</div>
+    </div>
+  </div>
+  <div class="schedule-list" id="schedule-list"></div>
+</div>
+
+<!-- TIPS SCREEN -->
+<div class="screen" id="screen-tips">
+  <div class="header">
+    <div class="header-row">
+      <div class="logo">Plant Tips 💡</div>
+      <div class="icon-btn" onclick="showHome()">←</div>
+    </div>
+  </div>
+  <div class="tips-scroll">
+    <div class="tip-card" data-emoji="💧">
+      <div class="tip-tag" style="background:rgba(90,180,224,0.15);color:var(--water);">Watering</div>
+      <div class="tip-title">The Finger Test</div>
+      <div class="tip-text">Stick your finger 1–2 inches into the soil. If it's dry, it's time to water. If it's still moist, wait another day or two. Most indoor plants die from overwatering, not underwatering.</div>
+    </div>
+    <div class="tip-card" data-emoji="☀️">
+      <div class="tip-tag" style="background:rgba(255,200,80,0.12);color:var(--warn);">Sunlight</div>
+      <div class="tip-title">Rotate for Even Growth</div>
+      <div class="tip-text">Give your plants a quarter turn every time you water them. This ensures all sides get equal light exposure, preventing them from leaning and growing unevenly toward the window.</div>
+    </div>
+    <div class="tip-card" data-emoji="🌱">
+      <div class="tip-tag" style="background:rgba(126,200,80,0.12);color:var(--accent);">Growth</div>
+      <div class="tip-title">Spring is Growth Season</div>
+      <div class="tip-text">Most houseplants enter active growth in spring and summer. This is the best time to fertilize, repot, and propagate. Cut back on feeding in fall and winter when growth slows naturally.</div>
+    </div>
+    <div class="tip-card" data-emoji="🌡️">
+      <div class="tip-tag" style="background:rgba(224,112,96,0.12);color:var(--danger);">Environment</div>
+      <div class="tip-title">Beware of Cold Drafts</div>
+      <div class="tip-text">Keep plants away from air conditioning vents and cold windows in winter. Most tropical houseplants prefer temperatures between 60–80°F (15–27°C) and dislike sudden temperature changes.</div>
+    </div>
+    <div class="tip-card" data-emoji="🪲">
+      <div class="tip-tag" style="background:rgba(224,112,96,0.12);color:var(--danger);">Pests</div>
+      <div class="tip-title">Check Under the Leaves</div>
+      <div class="tip-text">Spider mites, aphids, and mealybugs love to hide under leaves. Check regularly and wipe leaves with a damp cloth. A diluted neem oil spray works great as a natural preventative.</div>
+    </div>
+    <div class="tip-card" data-emoji="💨">
+      <div class="tip-tag" style="background:rgba(126,200,80,0.12);color:var(--accent);">Humidity</div>
+      <div class="tip-title">Group Plants Together</div>
+      <div class="tip-text">Plants release moisture through transpiration. Grouping them together creates a natural humidity bubble they all benefit from — especially helpful for tropical plants in dry homes.</div>
+    </div>
+    <div class="tip-card" data-emoji="🌾">
+      <div class="tip-tag" style="background:rgba(181,232,122,0.12);color:var(--accent2);">Soil</div>
+      <div class="tip-title">Repot in Spring</div>
+      <div class="tip-text">If roots are circling the bottom or poking out of drainage holes, it's time to size up. Choose a pot only 1–2 inches larger — too big and the extra soil holds too much moisture, causing root rot.</div>
+    </div>
+  </div>
+</div>
+
+<!-- BOTTOM NAV -->
+<nav class="bottom-nav">
+  <div class="nav-item active" id="nav-home" onclick="showHome()">
+    <div class="nav-icon">🏡</div>
+    <div class="nav-label">Garden</div>
+  </div>
+  <div class="nav-item" id="nav-schedule" onclick="showSchedule()">
+    <div class="nav-icon">📅</div>
+    <div class="nav-label">Schedule</div>
+  </div>
+  <button class="nav-add" onclick="showAddForm()">+</button>
+  <div class="nav-item" id="nav-tips" onclick="showTips()">
+    <div class="nav-icon">💡</div>
+    <div class="nav-label">Tips</div>
+  </div>
+  <div class="nav-item" id="nav-settings" onclick="showSettings()">
+    <div class="nav-icon">⚙️</div>
+    <div class="nav-label">More</div>
+  </div>
+</nav>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ======= DATA LAYER =======
+const STORAGE_KEY = 'leafy_plants_v2';
+const HISTORY_KEY = 'leafy_history_v2';
+const STREAK_KEY = 'leafy_streak_v2';
+
+let plants = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+let history = JSON.parse(localStorage.getItem(HISTORY_KEY) || '{}');
+let streakData = JSON.parse(localStorage.getItem(STREAK_KEY) || '{"streak":0,"lastDay":""}');
+
+function save() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(plants));
+  localStorage.setItem(HISTORY_KEY, JSON.stringify(history));
+  localStorage.setItem(STREAK_KEY, JSON.stringify(streakData));
+}
+
+// ======= UTILS =======
+function today() { return new Date().toISOString().split('T')[0]; }
+function daysAgo(dateStr) {
+  const d = new Date(dateStr);
+  const now = new Date();
+  const diff = Math.floor((now - d) / 86400000);
+  if (diff === 0) return 'today';
+  if (diff === 1) return 'yesterday';
+  return `${diff} days ago`;
+}
+function daysUntilWater(plant) {
+  if (!plant.lastWatered) return 0;
+  const last = new Date(plant.lastWatered);
+  const next = new Date(last.getTime() + plant.frequency * 86400000);
+  return Math.ceil((next - new Date()) / 86400000);
+}
+function waterStatus(plant) {
+  const d = daysUntilWater(plant);
+  if (!plant.lastWatered) return { label: 'Water now!', cls: 'now' };
+  if (d < 0) return { label: `${Math.abs(d)}d overdue`, cls: 'late' };
+  if (d === 0) return { label: 'Water today!', cls: 'now' };
+  if (d === 1) return { label: 'Water tomorrow', cls: 'soon' };
+  return { label: `in ${d} days`, cls: 'ok' };
+}
+function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2); }
+
+// ======= TOAST =======
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// ======= SCREEN SWITCHING =======
+let currentScreen = 'home';
+let currentPlantId = null;
+let editingPlantId = null;
+
+function showScreen(name) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('screen-' + name).classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  const navEl = document.getElementById('nav-' + name);
+  if (navEl) navEl.classList.add('active');
+  currentScreen = name;
+  window.scrollTo(0, 0);
+}
+
+function showHome() { renderHome(); showScreen('home'); }
+function showSchedule() { renderSchedule(); showScreen('schedule'); }
+function showTips() { showScreen('tips'); }
+function showSettings() { toast('Settings coming soon! 🌿'); }
+
+// ======= HOME RENDER =======
+function renderHome() {
+  document.getElementById('plant-count').textContent = plants.length;
+  document.getElementById('stat-total').textContent = plants.length;
+
+  // Notif banner
+  if ('Notification' in window && Notification.permission === 'default' && plants.length > 0) {
+    document.getElementById('notif-banner').style.display = 'flex';
+  } else {
+    document.getElementById('notif-banner').style.display = 'none';
+  }
+
+  // Today strip
+  const needsWater = plants.filter(p => {
+    const d = daysUntilWater(p);
+    return d <= 0 || !p.lastWatered;
+  });
+  const todayEl = document.getElementById('today-list');
+  if (needsWater.length === 0) {
+    todayEl.innerHTML = '<span style="color:var(--accent2)">✅ All plants are happy!</span>';
+    document.getElementById('today-strip').style.borderColor = 'rgba(126,200,80,0.2)';
+  } else {
+    const names = needsWater.map(p => p.emoji + ' ' + p.name).join(', ');
+    todayEl.innerHTML = names + `<span class="today-count">${needsWater.length}</span>`;
+    document.getElementById('today-strip').style.borderColor = 'rgba(90,180,224,0.4)';
+  }
+
+  // Stats
+  const wateredToday = plants.filter(p => p.lastWatered === today()).length;
+  document.getElementById('stat-watered').textContent = wateredToday;
+  document.getElementById('stat-streak').textContent = '🔥' + streakData.streak;
+
+  // Grid
+  const grid = document.getElementById('plant-grid');
+  if (plants.length === 0) {
+    grid.innerHTML = `<div style="grid-column:span 2;">
+      <div class="empty-state">
+        <div class="empty-emoji">🌱</div>
+        <div class="empty-title">Your garden awaits</div>
+        <div class="empty-sub">Add your first plant by tapping the + button below</div>
+      </div>
+    </div>`;
+    return;
+  }
+
+  // Sort: overdue first, then by days until water
+  const sorted = [...plants].sort((a, b) => daysUntilWater(a) - daysUntilWater(b));
+  grid.innerHTML = sorted.map(p => {
+    const ws = waterStatus(p);
+    const cardCls = ws.cls === 'late' ? 'overdue' : ws.cls === 'now' ? 'needs-water' : '';
+    const pct = p.lastWatered ? Math.min(100, Math.max(0, (1 - daysUntilWater(p) / p.frequency) * 100)) : 100;
+    return `<div class="plant-card ${cardCls}" onclick="showDetail('${p.id}')">
+      <div class="card-actions">
+        <div class="mini-btn" onclick="event.stopPropagation();quickWater('${p.id}')">💧</div>
+      </div>
+      <span class="plant-emoji">${p.emoji}</span>
+      <div class="plant-name">${p.name}</div>
+      <div class="plant-species">${p.species || 'No species set'}</div>
+      <span class="water-badge ${ws.cls}">💧 ${ws.label}</span>
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-fill" style="width:${pct}%"></div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ======= DETAIL SCREEN =======
+function showDetail(id) {
+  currentPlantId = id;
+  const p = plants.find(pl => pl.id === id);
+  if (!p) return;
+
+  document.getElementById('detail-emoji').textContent = p.emoji;
+  document.getElementById('detail-name').textContent = p.name;
+  document.getElementById('detail-species').textContent = p.species || 'Species unknown';
+  document.getElementById('detail-notes').textContent = p.notes || 'No notes added yet.';
+
+  const ws = waterStatus(p);
+  const d = daysUntilWater(p);
+  const lastW = p.lastWatered ? daysAgo(p.lastWatered) : 'Never';
+  const nextW = !p.lastWatered ? 'Now!' : d <= 0 ? `${Math.abs(d)} day(s) ago` : d === 0 ? 'Today!' : `In ${d} day(s)`;
+
+  document.getElementById('detail-info-grid').innerHTML = `
+    <div class="info-tile"><div class="info-tile-icon">💧</div><div class="info-tile-label">Last Watered</div><div class="info-tile-value">${lastW}</div></div>
+    <div class="info-tile"><div class="info-tile-icon">📅</div><div class="info-tile-label">Next Watering</div><div class="info-tile-value" style="color:var(--${ws.cls === 'late' ? 'danger' : ws.cls === 'now' ? 'water' : 'accent2'})">${nextW}</div></div>
+    <div class="info-tile"><div class="info-tile-icon">🔁</div><div class="info-tile-label">Frequency</div><div class="info-tile-value">Every ${p.frequency}d</div></div>
+    <div class="info-tile"><div class="info-tile-icon">☀️</div><div class="info-tile-label">Sunlight</div><div class="info-tile-value">${p.sun || '—'}</div></div>
+    ${p.location ? `<div class="info-tile" style="grid-column:span 2"><div class="info-tile-icon">📍</div><div class="info-tile-label">Location</div><div class="info-tile-value">${p.location}</div></div>` : ''}
+  `;
+
+  // History
+  const hist = (history[id] || []).slice().reverse().slice(0, 10);
+  const histEl = document.getElementById('detail-history');
+  if (hist.length === 0) {
+    histEl.innerHTML = '<div style="color:var(--text2);font-size:13px;padding:12px 0;">No watering history yet.</div>';
+  } else {
+    histEl.innerHTML = hist.map(h => `
+      <div class="history-item">
+        <div class="history-dot"></div>
+        <div class="history-date">💧 Watered</div>
+        <div class="history-ago">${daysAgo(h)}</div>
+      </div>
+    `).join('');
+  }
+
+  showScreen('detail');
+}
+
+function waterCurrentPlant() {
+  if (!currentPlantId) return;
+  waterPlant(currentPlantId);
+  showDetail(currentPlantId); // refresh
+  toast('💧 Watered! Great job!');
+  updateStreak();
+}
+
+function quickWater(id) {
+  waterPlant(id);
+  renderHome();
+  toast('💧 Watered!');
+  updateStreak();
+}
+
+function waterPlant(id) {
+  const p = plants.find(pl => pl.id === id);
+  if (!p) return;
+  const t = today();
+  p.lastWatered = t;
+  if (!history[id]) history[id] = [];
+  history[id].push(t);
+  save();
+}
+
+function updateStreak() {
+  const t = today();
+  if (streakData.lastDay === t) return;
+  const yesterday = new Date(Date.now() - 86400000).toISOString().split('T')[0];
+  if (streakData.lastDay === yesterday) {
+    streakData.streak++;
+  } else if (streakData.lastDay !== t) {
+    streakData.streak = 1;
+  }
+  streakData.lastDay = t;
+  save();
+}
+
+// ======= ADD/EDIT FORM =======
+let selectedEmoji = '🪴';
+let selectedFreqDays = 3;
+
+function showAddForm(editId) {
+  editingPlantId = editId || null;
+  const p = editId ? plants.find(pl => pl.id === editId) : null;
+
+  document.getElementById('form-title').textContent = p ? 'Edit Plant' : 'Add a Plant';
+  document.getElementById('f-name').value = p ? p.name : '';
+  document.getElementById('f-species').value = p ? (p.species || '') : '';
+  document.getElementById('f-sun').value = p ? (p.sun || 'Indirect Light 💡') : 'Indirect Light 💡';
+  document.getElementById('f-location').value = p ? (p.location || '') : '';
+  document.getElementById('f-notes').value = p ? (p.notes || '') : '';
+
+  selectedEmoji = p ? p.emoji : '🪴';
+  selectedFreqDays = p ? p.frequency : 3;
+
+  // Build emoji picker
+  const emojis = ['🪴','🌵','🌱','🌿','🍃','🌾','🌳','🌲','🌴','🌺','🌸','🌹','🌻','🌼','💐','🍀','🌍','🌊','🍄','🦋','🦜','🌙','⭐','✨','🎋','🎍','🪷','🍁'];
+  document.getElementById('emoji-picker').innerHTML = emojis.map(e =>
+    `<div class="emoji-opt ${e === selectedEmoji ? 'selected' : ''}" onclick="selectEmoji(this,'${e}')">${e}</div>`
+  ).join('');
+
+  // Freq buttons
+  document.querySelectorAll('.freq-btn').forEach(btn => {
+    btn.classList.toggle('selected', parseInt(btn.dataset.days) === selectedFreqDays);
+  });
+
+  document.getElementById('form-back-btn').onclick = editId ? () => showDetail(editId) : showHome;
+  showScreen('form');
+}
+
+function editCurrentPlant() { showAddForm(currentPlantId); }
+
+function selectEmoji(el, emoji) {
+  document.querySelectorAll('.emoji-opt').forEach(e => e.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedEmoji = emoji;
+}
+
+function selectFreq(el) {
+  document.querySelectorAll('.freq-btn').forEach(b => b.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedFreqDays = parseInt(el.dataset.days);
+}
+
+function savePlant() {
+  const name = document.getElementById('f-name').value.trim();
+  if (!name) { toast('Please enter a plant name 🌿'); return; }
+
+  const data = {
+    id: editingPlantId || uid(),
+    name,
+    emoji: selectedEmoji,
+    species: document.getElementById('f-species').value.trim(),
+    frequency: selectedFreqDays,
+    sun: document.getElementById('f-sun').value,
+    location: document.getElementById('f-location').value.trim(),
+    notes: document.getElementById('f-notes').value.trim(),
+    lastWatered: editingPlantId ? (plants.find(p => p.id === editingPlantId) || {}).lastWatered || null : null,
+    addedDate: editingPlantId ? (plants.find(p => p.id === editingPlantId) || {}).addedDate || today() : today()
+  };
+
+  if (editingPlantId) {
+    const idx = plants.findIndex(p => p.id === editingPlantId);
+    if (idx !== -1) plants[idx] = data;
+    toast('Plant updated! 🌿');
+  } else {
+    plants.push(data);
+    toast('Plant added! Welcome to the garden 🌱');
+  }
+  save();
+  showHome();
+}
+
+function deletePlant(id) {
+  if (!confirm('Remove this plant from your garden?')) return;
+  plants = plants.filter(p => p.id !== id);
+  delete history[id];
+  save();
+  showHome();
+  toast('Plant removed 🍂');
+}
+
+// ======= SCHEDULE SCREEN =======
+function renderSchedule() {
+  const el = document.getElementById('schedule-list');
+  if (plants.length === 0) {
+    el.innerHTML = `<div class="empty-state"><div class="empty-emoji">📅</div><div class="empty-title">No plants yet</div><div class="empty-sub">Add some plants to see your watering schedule here</div></div>`;
+    return;
+  }
+
+  // Build next 7 days
+  const days = [];
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(Date.now() + i * 86400000);
+    const dateStr = d.toISOString().split('T')[0];
+    const label = i === 0 ? 'Today' : i === 1 ? 'Tomorrow' : d.toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' });
+    const plantsOnDay = plants.filter(p => {
+      if (!p.lastWatered) return i === 0;
+      const last = new Date(p.lastWatered);
+      const next = new Date(last.getTime() + p.frequency * 86400000);
+      return next.toISOString().split('T')[0] === dateStr;
+    });
+    if (plantsOnDay.length > 0 || i === 0) {
+      days.push({ label, dateStr, plants: plantsOnDay });
+    }
+  }
+
+  el.innerHTML = days.map(day => {
+    if (day.plants.length === 0) return '';
+    return `<div class="schedule-day">
+      <div class="schedule-day-header">
+        <div class="schedule-day-name">${day.label}</div>
+        <div class="schedule-day-count">${day.plants.length} plant${day.plants.length > 1 ? 's' : ''}</div>
+      </div>
+      ${day.plants.map(p => {
+        const watered = p.lastWatered === today() && day.dateStr === today();
+        return `<div class="schedule-plant-row">
+          <div class="schedule-emoji">${p.emoji}</div>
+          <div class="schedule-info">
+            <div class="schedule-plant-name">${p.name}</div>
+            <div class="schedule-time">${p.species || 'Every ' + p.frequency + ' days'}</div>
+          </div>
+          <div class="water-tick ${watered ? 'done' : ''}" onclick="quickWater('${p.id}');renderSchedule();">
+            ${watered ? '✓' : '💧'}
+          </div>
+        </div>`;
+      }).join('')}
+    </div>`;
+  }).filter(Boolean).join('') || `<div class="empty-state"><div class="empty-emoji">🌿</div><div class="empty-title">You're all caught up!</div><div class="empty-sub">No watering needed in the next 7 days</div></div>`;
+}
+
+// ======= NOTIFICATIONS =======
+function requestNotifications() {
+  if (!('Notification' in window)) { toast('Notifications not supported'); return; }
+  Notification.requestPermission().then(perm => {
+    if (perm === 'granted') {
+      toast('🔔 Reminders enabled!');
+      scheduleNotifications();
+      document.getElementById('notif-banner').style.display = 'none';
+    }
+  });
+}
+
+function scheduleNotifications() {
+  if (!('Notification' in window) || Notification.permission !== 'granted') return;
+  const needsWater = plants.filter(p => daysUntilWater(p) <= 0 || !p.lastWatered);
+  if (needsWater.length > 0) {
+    const names = needsWater.map(p => p.emoji + ' ' + p.name).join(', ');
+    new Notification('🌿 Leafy — Watering Time!', {
+      body: `These plants need water: ${names}`,
+      icon: '🌿'
+    });
+  }
+}
+
+// ======= SAMPLE DATA =======
+function loadSampleData() {
+  if (plants.length > 0) return;
+  const samples = [
+    { id: uid(), name: 'Monty', emoji: '🌿', species: 'Monstera deliciosa', frequency: 7, sun: 'Indirect Light 💡', location: 'Living room', notes: 'Loves humidity! Mist leaves weekly. Wipe dust off with a damp cloth monthly.', lastWatered: new Date(Date.now() - 5 * 86400000).toISOString().split('T')[0], addedDate: today() },
+    { id: uid(), name: 'Sandy', emoji: '🌵', species: 'Cactus mix', frequency: 14, sun: 'Full Sun ☀️', location: 'Kitchen windowsill', notes: 'Water sparingly! Does best in bright direct sunlight.', lastWatered: new Date(Date.now() - 10 * 86400000).toISOString().split('T')[0], addedDate: today() },
+    { id: uid(), name: 'Fern', emoji: '🍃', species: 'Nephrolepis exaltata', frequency: 3, sun: 'Indirect Light 💡', location: 'Bathroom', notes: 'Loves humidity and moisture. Keep soil consistently moist but not soggy.', lastWatered: new Date(Date.now() - 4 * 86400000).toISOString().split('T')[0], addedDate: today() },
+    { id: uid(), name: 'Sunny', emoji: '🌻', species: 'Helianthus annuus', frequency: 2, sun: 'Full Sun ☀️', location: 'Balcony', notes: 'Needs lots of sun and water. Turn pot occasionally for even growth.', lastWatered: today(), addedDate: today() },
+  ];
+  plants = samples;
+  save();
+}
+
+// ======= INIT =======
+loadSampleData();
+renderHome();
+
+// Check notifications on load
+if ('Notification' in window && Notification.permission === 'granted') {
+  setTimeout(scheduleNotifications, 1500);
+}
+</script>
+</body>
+</html>
