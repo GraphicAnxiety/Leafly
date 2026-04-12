@@ -16,21 +16,18 @@
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
 html,body{height:100%;overflow:hidden;}
 body{font-family:'Jost',sans-serif;background:var(--bg);color:var(--tx);}
-/* BG ORBS */
 .orbs{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;}
 .orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:.07;animation:of 12s ease-in-out infinite;}
 .o1{width:300px;height:300px;background:var(--ac);top:-100px;left:-100px;}
 .o2{width:200px;height:200px;background:#2a8c4a;bottom:100px;right:-50px;animation-delay:-4s;}
 .o3{width:150px;height:150px;background:var(--wt);bottom:300px;left:50px;animation-delay:-8s;}
 @keyframes of{0%,100%{transform:translate(0,0);}50%{transform:translate(20px,-30px);}}
-/* LAYOUT */
 .app{position:fixed;inset:0;display:flex;flex-direction:column;z-index:1;}
 .scr{display:none;flex:1;flex-direction:column;overflow:hidden;animation:fu .3s ease;}
 .scr.on{display:flex;}
 @keyframes fu{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
 .sa{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:100px;}
 .sa::-webkit-scrollbar{display:none;}
-/* HEADER */
 .hdr{padding:50px 22px 16px;flex-shrink:0;}
 .hdr-row{display:flex;align-items:center;justify-content:space-between;gap:10px;}
 .logo{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:300;color:var(--ac3);flex:1;}
@@ -42,7 +39,6 @@ body{font-family:'Jost',sans-serif;background:var(--bg);color:var(--tx);}
 .hero-g{font-family:'Cormorant Garamond',serif;font-size:18px;font-style:italic;color:var(--tx3);}
 .hero-big{display:flex;align-items:baseline;gap:10px;margin-top:2px;}
 .hero-n{font-family:'Cormorant Garamond',serif;font-size:64px;font-weight:300;color:var(--ac2);line-height:1;}
-/* GARDEN HEALTH */
 .gh{margin:0 16px 16px;background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:16px 18px;}
 .gh-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;}
 .gh-lbl{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--tx3);}
@@ -52,7 +48,6 @@ body{font-family:'Jost',sans-serif;background:var(--bg);color:var(--tx);}
 .gh-segs{display:flex;gap:6px;margin-top:10px;}
 .gh-seg{flex:1;text-align:center;font-size:10px;color:var(--tx3);}
 .gh-seg span{display:block;font-size:16px;margin-bottom:2px;}
-/* TODAY BANNER */
 .tb{margin:0 16px 16px;border-radius:var(--r);padding:16px 18px;border:1px solid;position:relative;overflow:hidden;cursor:pointer;transition:opacity .15s;}
 .tb:active{opacity:.85;}
 .tb.happy{background:linear-gradient(135deg,rgba(109,190,69,.08),rgba(109,190,69,.02));border-color:rgba(109,190,69,.2);}
@@ -62,68 +57,66 @@ body{font-family:'Jost',sans-serif;background:var(--bg);color:var(--tx);}
 .tb-main{font-size:16px;font-weight:500;}
 .tb-sub{font-size:12px;color:var(--tx2);margin-top:3px;}
 .tb-icon{position:absolute;right:18px;top:50%;transform:translateY(-50%);font-size:36px;opacity:.18;}
-/* STATS */
 .stats{display:flex;gap:10px;padding:0 16px;margin-bottom:16px;}
-.stile{flex:1;background:var(--sf);border:1px solid var(--bd);border-radius:16px;padding:12px 10px;text-align:center;}
+.stile{flex:1;background:var(--sf);border:1px solid var(--bd);border-radius:16px;padding:12px 10px;text-align:center;cursor:pointer;}
 .snum{font-family:'Cormorant Garamond',serif;font-size:26px;color:var(--ac2);}
 .slbl{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--tx3);margin-top:2px;}
-/* NOTIF BANNER */
 .nb{margin:0 16px 16px;border-radius:16px;padding:14px 16px;display:flex;align-items:center;gap:12px;cursor:pointer;}
 .nb.ask{background:rgba(82,184,232,.07);border:1px solid rgba(82,184,232,.22);}
 .nb.bad{background:rgba(224,104,88,.07);border:1px solid rgba(224,104,88,.22);}
 .nb-tx{flex:1;font-size:13px;color:var(--tx2);line-height:1.5;}
 .nb-tx strong{display:block;font-size:13px;margin-bottom:1px;}
-/* SECTION */
 .sec-head{display:flex;align-items:center;justify-content:space-between;padding:0 20px;margin-bottom:12px;}
 .sec-t{font-family:'Cormorant Garamond',serif;font-size:22px;}
 .sec-l{font-size:12px;color:var(--ac);cursor:pointer;}
 /* PLANT GRID */
 .pgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 14px;}
-.pc{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:16px 14px 14px;cursor:pointer;position:relative;overflow:hidden;transition:transform .18s,border-color .2s;}
+.pc{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);cursor:pointer;position:relative;overflow:hidden;transition:transform .18s,border-color .2s;}
 .pc:active{transform:scale(.96);}
 .pc.thirsty{border-color:rgba(82,184,232,.4);}
 .pc.overdue{border-color:rgba(224,104,88,.45);}
 .pc.happy{border-color:rgba(109,190,69,.28);}
-.pc-em{font-size:44px;display:block;margin-bottom:10px;line-height:1;transition:transform .3s;}
+.pc-photo{width:100%;height:110px;object-fit:cover;display:block;}
+.pc-photo-placeholder{width:100%;height:110px;background:var(--sf2);display:flex;align-items:center;justify-content:center;font-size:48px;}
+.pc-body{padding:12px 12px 12px;}
 .pc-nm{font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.pc-sp{font-size:11px;color:var(--tx3);font-style:italic;margin:2px 0 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.pc-sp{font-size:11px;color:var(--tx3);font-style:italic;margin:2px 0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;border-radius:20px;padding:3px 9px;font-weight:500;}
 .bok{background:rgba(109,190,69,.12);color:var(--ac2);}
 .bsn{background:rgba(232,196,74,.12);color:var(--wn);}
 .bnw{background:rgba(82,184,232,.15);color:var(--wt2);}
 .blt{background:rgba(224,104,88,.12);color:var(--dg);}
-.pbar{height:3px;background:var(--sf3);border-radius:3px;margin-top:10px;overflow:hidden;}
+.pbar{height:3px;background:var(--sf3);border-radius:3px;margin-top:8px;overflow:hidden;}
 .pbf{height:100%;border-radius:3px;transition:width .6s;}
 .bok2{background:linear-gradient(to right,var(--ac),var(--ac2));}
 .bsn2{background:var(--wn);}
 .blt2{background:var(--dg);}
-.qw{position:absolute;top:10px;right:10px;width:30px;height:30px;border-radius:50%;background:rgba(82,184,232,.15);border:1px solid rgba(82,184,232,.25);display:flex;align-items:center;justify-content:center;font-size:14px;cursor:pointer;transition:all .15s;}
-.qw:active{transform:scale(.85);background:rgba(82,184,232,.3);}
-.pc-bell{position:absolute;bottom:44px;right:11px;font-size:11px;opacity:.5;}
-/* WATER FLASH on card */
-@keyframes waterFlash{0%{box-shadow:inset 0 0 0 3px rgba(82,184,232,.7);}100%{box-shadow:none;}}
-.pc.just-watered{animation:waterFlash .9s ease-out;}
-/* DETAIL */
-.dh{height:220px;display:flex;align-items:center;justify-content:center;position:relative;flex-shrink:0;overflow:hidden;background:linear-gradient(135deg,var(--sf2),var(--bg2));}
+.qw{position:absolute;top:8px;right:8px;width:30px;height:30px;border-radius:50%;background:rgba(0,0,0,.45);backdrop-filter:blur(8px);border:1px solid rgba(82,184,232,.4);display:flex;align-items:center;justify-content:center;font-size:14px;cursor:pointer;z-index:2;}
+.qw:active{transform:scale(.85);}
+.pc-bell{position:absolute;top:8px;left:8px;font-size:12px;background:rgba(0,0,0,.45);backdrop-filter:blur(8px);border-radius:20px;padding:3px 7px;z-index:2;}
+/* DETAIL SCREEN */
+.dh{height:260px;display:flex;align-items:center;justify-content:center;position:relative;flex-shrink:0;overflow:hidden;background:var(--sf2);}
+.dh-photo{width:100%;height:100%;object-fit:cover;}
+.dh-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.3) 0%,transparent 40%,rgba(12,26,12,.6) 100%);}
 .drings{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;}
 .ring{position:absolute;border-radius:50%;border:1px solid rgba(109,190,69,.07);animation:rp 4s ease-in-out infinite;}
 .r1{width:160px;height:160px;}.r2{width:220px;height:220px;animation-delay:-1.3s;}.r3{width:280px;height:280px;animation-delay:-2.6s;}
 @keyframes rp{0%,100%{transform:scale(1);opacity:.5;}50%{transform:scale(1.05);opacity:1;}}
-.dem{font-size:90px;z-index:1;animation:bob 3s ease-in-out infinite;transition:transform .2s;}
+.dem{font-size:90px;z-index:1;animation:bob 3s ease-in-out infinite;}
 @keyframes bob{0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);}}
-/* BOUNCE on water - emoji bounces then resumes bobbing */
 @keyframes bigBounce{0%{transform:translateY(0) scale(1);}20%{transform:translateY(-18px) scale(1.35);}50%{transform:translateY(4px) scale(.92);}70%{transform:translateY(-6px) scale(1.08);}100%{transform:translateY(0) scale(1);}}
 .dem.watered{animation:bigBounce .7s cubic-bezier(.34,1.56,.64,1);}
-.dbk{position:absolute;top:52px;left:18px;z-index:2;width:40px;height:40px;border-radius:50%;background:rgba(0,0,0,.5);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;font-size:18px;cursor:pointer;border:1px solid rgba(255,255,255,.08);}
-.ded{position:absolute;top:52px;right:18px;z-index:2;background:rgba(0,0,0,.5);backdrop-filter:blur(10px);border:1px solid rgba(109,190,69,.3);border-radius:20px;padding:8px 16px;font-size:13px;color:var(--ac);cursor:pointer;font-family:inherit;}
-.ddl{position:absolute;top:52px;right:90px;z-index:2;width:40px;height:40px;border-radius:50%;background:rgba(0,0,0,.5);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;font-size:16px;cursor:pointer;border:1px solid rgba(224,104,88,.25);}
+.dbk{position:absolute;top:52px;left:18px;z-index:3;width:40px;height:40px;border-radius:50%;background:rgba(0,0,0,.5);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;font-size:18px;cursor:pointer;border:1px solid rgba(255,255,255,.1);}
+.ded{position:absolute;top:52px;right:18px;z-index:3;background:rgba(0,0,0,.5);backdrop-filter:blur(10px);border:1px solid rgba(109,190,69,.3);border-radius:20px;padding:8px 16px;font-size:13px;color:var(--ac);cursor:pointer;font-family:inherit;}
+.ddl{position:absolute;top:52px;right:90px;z-index:3;width:40px;height:40px;border-radius:50%;background:rgba(0,0,0,.5);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;font-size:16px;cursor:pointer;border:1px solid rgba(224,104,88,.25);}
+.photo-btn{position:absolute;bottom:14px;right:14px;z-index:3;background:rgba(0,0,0,.55);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.15);border-radius:20px;padding:7px 14px;font-size:12px;color:var(--tx);cursor:pointer;font-family:inherit;display:flex;align-items:center;gap:6px;}
+.photo-btn:active{opacity:.8;}
 .db{padding:22px 22px 0;}
 .dname{font-family:'Cormorant Garamond',serif;font-size:34px;line-height:1.1;}
 .dsp{font-size:14px;color:var(--tx2);font-style:italic;margin:4px 0 18px;}
 .wr{display:flex;gap:10px;margin-bottom:18px;}
 .wbtn{flex:1;background:linear-gradient(135deg,var(--wt),#3a9fd4);border:none;border-radius:16px;padding:16px;font-size:15px;font-weight:500;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;font-family:inherit;box-shadow:0 4px 20px rgba(82,184,232,.25);transition:all .2s;}
 .wbtn:active{transform:scale(.97);}
-/* water button pulse when plant is thirsty */
 @keyframes thirstyPulse{0%,100%{box-shadow:0 4px 20px rgba(82,184,232,.25);}50%{box-shadow:0 4px 36px rgba(82,184,232,.65),0 0 0 6px rgba(82,184,232,.12);}}
 .wbtn.thirsty-pulse{animation:thirstyPulse 1.8s ease-in-out infinite;}
 .sqb{width:50px;background:var(--sf2);border:1px solid var(--bd);border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:20px;cursor:pointer;flex-shrink:0;}
@@ -147,11 +140,30 @@ body{font-family:'Jost',sans-serif;background:var(--bg);color:var(--tx);}
 .il{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--tx3);}
 .iv{font-size:14px;font-weight:500;color:var(--tx);margin-top:3px;word-break:break-word;}
 .ih{font-size:10px;color:var(--ac);margin-top:4px;opacity:.8;}
-/* NOTES */
 .ntile{background:var(--sf);border:1px solid var(--bd);border-radius:16px;padding:16px;margin-bottom:18px;cursor:pointer;transition:border-color .2s;}
 .ntile:active{border-color:var(--ac);}
 .nl{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--tx3);margin-bottom:8px;display:flex;justify-content:space-between;}
 .ntx{font-size:14px;line-height:1.75;color:var(--tx2);}
+/* HEALTH LOG */
+.hlog-item{display:flex;align-items:center;gap:12px;background:var(--sf);border:1px solid var(--bd);border-radius:14px;padding:12px 14px;margin-bottom:8px;}
+.hlog-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;}
+.hlog-info{flex:1;}
+.hlog-status{font-size:13px;font-weight:500;}
+.hlog-note{font-size:12px;color:var(--tx2);margin-top:2px;}
+.hlog-date{font-size:11px;color:var(--tx3);}
+/* PHOTO GALLERY */
+.photo-gallery{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;margin-bottom:18px;}
+.photo-gallery::-webkit-scrollbar{display:none;}
+.photo-thumb-wrap{flex-shrink:0;position:relative;}
+.photo-thumb{width:90px;height:90px;object-fit:cover;border-radius:12px;border:2px solid var(--bd);cursor:pointer;}
+.photo-thumb.latest{border-color:var(--ac);}
+.photo-date{font-size:10px;color:var(--tx3);text-align:center;margin-top:4px;}
+.photo-latest-badge{position:absolute;top:4px;left:4px;background:var(--ac);color:var(--bg);font-size:9px;font-weight:600;border-radius:8px;padding:2px 5px;}
+/* FERT + PROP sections */
+.section-block{margin-bottom:20px;}
+.section-block-title{font-family:'Cormorant Garamond',serif;font-size:20px;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;}
+.section-add{font-size:12px;color:var(--ac);cursor:pointer;}
+.opt-badge{display:inline-block;font-size:10px;background:rgba(109,190,69,.1);color:var(--ac2);border-radius:20px;padding:2px 8px;margin-left:6px;vertical-align:middle;}
 /* HISTORY */
 .hs{margin-bottom:20px;}
 .ht{font-family:'Cormorant Garamond',serif;font-size:20px;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;}
@@ -179,12 +191,33 @@ body{font-family:'Jost',sans-serif;background:var(--bg);color:var(--tx);}
 .field input::placeholder,.field textarea::placeholder{color:var(--tx3);}
 .field textarea{resize:none;height:90px;line-height:1.65;}
 .field select option{background:#162416;}
+.field-optional{opacity:.7;}
 .fqgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
 .fqbtn{padding:11px 4px;border-radius:12px;background:var(--sf);border:2px solid var(--bd);color:var(--tx2);font-size:11px;font-weight:500;cursor:pointer;text-align:center;transition:all .15s;font-family:inherit;line-height:1.3;}
 .fqbtn.sel{border-color:var(--ac);color:var(--ac);background:rgba(109,190,69,.08);}
 .fqbtn:active{transform:scale(.95);}
 .sbtn{width:100%;padding:17px;background:linear-gradient(135deg,var(--ac),var(--ac2));border:none;border-radius:16px;font-size:16px;font-weight:600;color:var(--bg);cursor:pointer;margin-top:10px;font-family:inherit;box-shadow:0 4px 20px var(--gw);transition:all .2s;}
 .sbtn:active{transform:scale(.98);}
+.section-divider{font-family:'Cormorant Garamond',serif;font-size:18px;color:var(--tx2);margin:24px 0 16px;padding-bottom:8px;border-bottom:1px solid var(--bd);}
+/* STATS SCREEN */
+.stats-scr{padding:0 16px 100px;}
+.stat-card{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:18px;margin-bottom:14px;}
+.stat-card-title{font-family:'Cormorant Garamond',serif;font-size:20px;margin-bottom:14px;}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.stat-box{background:var(--sf2);border-radius:14px;padding:14px;text-align:center;}
+.stat-box-num{font-family:'Cormorant Garamond',serif;font-size:32px;color:var(--ac2);line-height:1;}
+.stat-box-lbl{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--tx3);margin-top:4px;}
+.birthday-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--bd);}
+.birthday-emoji{font-size:24px;}
+.birthday-info{flex:1;}
+.birthday-name{font-size:14px;font-weight:500;}
+.birthday-date{font-size:12px;color:var(--tx2);margin-top:2px;}
+.bar-chart{margin-top:10px;}
+.bar-row{display:flex;align-items:center;gap:10px;margin-bottom:8px;}
+.bar-label{font-size:12px;color:var(--tx2);width:80px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.bar-track{flex:1;height:10px;background:var(--sf3);border-radius:10px;overflow:hidden;}
+.bar-fill{height:100%;border-radius:10px;background:linear-gradient(to right,var(--ac),var(--ac2));transition:width .6s cubic-bezier(.34,1.56,.64,1);}
+.bar-count{font-size:12px;color:var(--tx3);width:24px;text-align:right;}
 /* NOTIFS SCREEN */
 .nscr{padding:0 16px 100px;}
 .nss{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:18px;margin-bottom:14px;}
@@ -228,6 +261,19 @@ body{font-family:'Jost',sans-serif;background:var(--bg);color:var(--tx);}
 .ttag{display:inline-block;padding:3px 10px;border-radius:20px;font-size:10px;text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px;font-weight:500;}
 .ttitle2{font-family:'Cormorant Garamond',serif;font-size:20px;margin-bottom:6px;}
 .ttx{font-size:13px;line-height:1.75;color:var(--tx2);}
+/* PHOTO VIEWER */
+.photo-viewer{display:none;position:fixed;inset:0;background:rgba(0,0,0,.95);z-index:300;flex-direction:column;}
+.photo-viewer.open{display:flex;}
+.pv-header{padding:52px 18px 12px;display:flex;align-items:center;gap:12px;flex-shrink:0;}
+.pv-back{color:var(--tx);font-size:18px;cursor:pointer;padding:8px;}
+.pv-title{font-family:'Cormorant Garamond',serif;font-size:20px;flex:1;}
+.pv-main{flex:1;display:flex;align-items:center;justify-content:center;padding:0 20px;}
+.pv-img{max-width:100%;max-height:100%;object-fit:contain;border-radius:12px;}
+.pv-strip{flex-shrink:0;padding:12px 16px 20px;display:flex;gap:10px;overflow-x:auto;}
+.pv-strip::-webkit-scrollbar{display:none;}
+.pv-thumb{width:60px;height:60px;object-fit:cover;border-radius:10px;border:2px solid transparent;cursor:pointer;flex-shrink:0;}
+.pv-thumb.active{border-color:var(--ac);}
+.pv-date{text-align:center;font-size:12px;color:var(--tx3);padding-bottom:8px;}
 /* MODAL */
 .mo{display:none;position:fixed;inset:0;background:rgba(0,0,0,.72);backdrop-filter:blur(8px);z-index:200;align-items:flex-end;justify-content:center;}
 .mo.open{display:flex;animation:mf .2s ease;}
@@ -244,37 +290,33 @@ body{font-family:'Jost',sans-serif;background:var(--bg);color:var(--tx);}
 .mcx{flex:1;padding:14px;background:var(--sf2);border:1px solid var(--bd);border-radius:14px;font-size:14px;color:var(--tx2);cursor:pointer;font-family:inherit;}
 .mok{flex:2;padding:14px;background:linear-gradient(135deg,var(--ac),var(--ac2));border:none;border-radius:14px;font-size:14px;font-weight:600;color:var(--bg);cursor:pointer;font-family:inherit;}
 .mlbl{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--tx3);margin-bottom:7px;margin-top:14px;display:block;}
-/* BOTTOM NAV */
-.bnav{position:fixed;bottom:0;left:0;right:0;background:rgba(12,26,12,.96);backdrop-filter:blur(24px);border-top:1px solid var(--bd);display:flex;align-items:center;justify-content:space-around;padding:10px 8px calc(10px + env(safe-area-inset-bottom));z-index:50;}
-.ni{display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;padding:6px 10px;border-radius:14px;transition:all .2s;flex:1;}
+/* NAV */
+.bnav{position:fixed;bottom:0;left:0;right:0;background:rgba(12,26,12,.96);backdrop-filter:blur(24px);border-top:1px solid var(--bd);display:flex;align-items:center;justify-content:space-around;padding:10px 4px calc(10px + env(safe-area-inset-bottom));z-index:50;}
+.ni{display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;padding:6px 8px;border-radius:14px;transition:all .2s;flex:1;}
 .ni.on{background:rgba(109,190,69,.1);}
-.nic{font-size:22px;}
-.nil{font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--tx3);transition:color .2s;}
+.nic{font-size:20px;}
+.nil{font-size:9px;letter-spacing:.04em;text-transform:uppercase;color:var(--tx3);transition:color .2s;}
 .ni.on .nil{color:var(--ac);}
-.nadd{width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,var(--ac),var(--ac2));display:flex;align-items:center;justify-content:center;font-size:28px;cursor:pointer;border:none;box-shadow:0 4px 20px var(--gw),0 0 0 4px rgba(109,190,69,.08);transition:all .2s;color:var(--bg);flex-shrink:0;}
+.nadd{width:50px;height:50px;border-radius:50%;background:linear-gradient(135deg,var(--ac),var(--ac2));display:flex;align-items:center;justify-content:center;font-size:26px;cursor:pointer;border:none;box-shadow:0 4px 20px var(--gw),0 0 0 4px rgba(109,190,69,.08);transition:all .2s;color:var(--bg);flex-shrink:0;}
 .nadd:active{transform:scale(.92);}
 /* TOAST */
 .toast{position:fixed;bottom:110px;left:50%;transform:translateX(-50%) translateY(16px);background:var(--ac);color:var(--bg);padding:10px 22px;border-radius:30px;font-size:14px;font-weight:600;opacity:0;transition:all .28s cubic-bezier(.34,1.56,.64,1);z-index:500;pointer-events:none;white-space:nowrap;box-shadow:0 4px 20px var(--gw);}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
 .toast.bl{background:var(--wt);box-shadow:0 4px 20px rgba(82,184,232,.3);}
 .toast.rd{background:var(--dg);}
-/* RIPPLE */
 .rw{position:fixed;inset:0;pointer-events:none;z-index:300;}
 .rip{position:absolute;border-radius:50%;background:rgba(82,184,232,.3);transform:scale(0);animation:ri .6s ease-out forwards;}
 @keyframes ri{to{transform:scale(4);opacity:0;}}
-/* CONFETTI */
 .cfwrap{position:fixed;inset:0;pointer-events:none;z-index:400;overflow:hidden;}
 .cf{position:absolute;width:8px;height:8px;border-radius:2px;animation:cffall linear forwards;}
 @keyframes cffall{0%{transform:translateY(-20px) rotate(0deg);opacity:1;}100%{transform:translateY(100vh) rotate(720deg);opacity:0;}}
-/* EMPTY */
 .empty{text-align:center;padding:50px 30px;}
 .emj{font-size:60px;margin-bottom:14px;display:block;animation:sw 3s ease-in-out infinite;}
 @keyframes sw{0%,100%{transform:rotate(-5deg);}50%{transform:rotate(5deg);}}
 .etitle{font-family:'Cormorant Garamond',serif;font-size:24px;margin-bottom:8px;}
 .esub{font-size:13px;color:var(--tx2);line-height:1.7;}
-/* STREAK MILESTONE */
-@keyframes streakPop{0%{transform:scale(0) rotate(-15deg);opacity:0;}70%{transform:scale(1.2) rotate(5deg);opacity:1;}100%{transform:scale(1) rotate(0deg);opacity:1;}}
-.streak-pop{animation:streakPop .5s cubic-bezier(.34,1.56,.64,1);}
+@keyframes waterFlash{0%{box-shadow:inset 0 0 0 3px rgba(82,184,232,.7);}100%{box-shadow:none;}}
+.pc.just-watered{animation:waterFlash .9s ease-out;}
 </style>
 </head>
 <body>
@@ -282,11 +324,22 @@ body{font-family:'Jost',sans-serif;background:var(--bg);color:var(--tx);}
 <div class="rw" id="rw"></div>
 <div class="cfwrap" id="cfwrap"></div>
 
+<!-- PHOTO VIEWER -->
+<div class="photo-viewer" id="photo-viewer">
+  <div class="pv-header">
+    <div class="pv-back" onclick="closePhotoViewer()">←</div>
+    <div class="pv-title" id="pv-title">Photos</div>
+  </div>
+  <div class="pv-main"><img class="pv-img" id="pv-main-img" src="" alt="plant photo"/></div>
+  <div class="pv-date" id="pv-date"></div>
+  <div class="pv-strip" id="pv-strip"></div>
+</div>
+
 <div class="app">
 
 <!-- HOME -->
 <div class="scr on" id="scr-home">
-  <div class="hdr"><div class="hdr-row"><div class="logo">Lea<em>fy</em> 🌿</div><div class="hbtn" onclick="showTips()">💡</div></div></div>
+  <div class="hdr"><div class="hdr-row"><div class="logo">Lea<em>fy</em> 🌿</div><div class="hbtn" onclick="showStats()">📊</div></div></div>
   <div class="sa">
     <div class="hero">
       <div class="hero-g" id="greet">Good morning,</div>
@@ -309,9 +362,9 @@ body{font-family:'Jost',sans-serif;background:var(--bg);color:var(--tx);}
       <div class="tb-icon" id="ticon">✅</div>
     </div>
     <div class="stats">
-      <div class="stile"><div class="snum" id="stot">0</div><div class="slbl">Plants</div></div>
-      <div class="stile"><div class="snum" id="stdy">0</div><div class="slbl">Watered Today</div></div>
-      <div class="stile"><div class="snum" id="sstr">🔥0</div><div class="slbl">Streak</div></div>
+      <div class="stile" onclick="showStats()"><div class="snum" id="stot">0</div><div class="slbl">Plants</div></div>
+      <div class="stile" onclick="showStats()"><div class="snum" id="stdy">0</div><div class="slbl">Watered Today</div></div>
+      <div class="stile" onclick="showStats()"><div class="snum" id="sstr">🔥0</div><div class="slbl">Streak</div></div>
     </div>
     <div class="sec-head"><div class="sec-t">My Garden</div><div class="sec-l" onclick="showSched()">Schedule →</div></div>
     <div class="pgrid" id="pgrid"></div>
@@ -321,12 +374,15 @@ body{font-family:'Jost',sans-serif;background:var(--bg);color:var(--tx);}
 
 <!-- DETAIL -->
 <div class="scr" id="scr-detail">
-  <div class="dh">
-    <div class="drings"><div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div></div>
+  <div class="dh" id="dh">
+    <div class="drings" id="d-rings"><div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div></div>
+    <div class="dem" id="dem"></div>
+    <div class="dh-overlay"></div>
     <div class="dbk" onclick="showHome()">←</div>
     <div class="ddl" onclick="delCur()">🗑</div>
     <div class="ded" onclick="editCur()">Edit</div>
-    <div class="dem" id="dem"></div>
+    <button class="photo-btn" onclick="triggerPhotoUpload()">📷 <span id="photo-btn-label">Add Photo</span></button>
+    <input type="file" id="photo-input" accept="image/*" capture="environment" style="display:none;" onchange="handlePhotoUpload(event)"/>
   </div>
   <div class="sa">
     <div class="db">
@@ -334,18 +390,45 @@ body{font-family:'Jost',sans-serif;background:var(--bg);color:var(--tx);}
       <div id="dsp" class="dsp"></div>
       <div class="wr">
         <button class="wbtn" id="wbtn-main" onclick="waterNow(event)">💧 Water Now</button>
-        <div class="sqb" onclick="openAddWater()" title="Log past watering">📅</div>
-        <div class="sqb" onclick="openEditLW()" title="Edit last watered">✏️</div>
+        <div class="sqb" onclick="openAddWater()">📅</div>
+        <div class="sqb" onclick="openEditLW()">✏️</div>
       </div>
       <div id="nc" class="nc off" onclick="openPNM()">
         <div class="nc-head"><div class="nc-title">🔔 Watering Reminder</div><div id="npill" class="npill off">Not set</div></div>
         <div id="ncbody" class="nc-body">Tap to set — e.g. every 7 days at 9am</div>
       </div>
+
+      <!-- PHOTO GALLERY -->
+      <div class="section-block" id="photo-section" style="display:none;">
+        <div class="section-block-title">📸 Photos <span class="section-add" onclick="triggerPhotoUpload()">+ New</span></div>
+        <div class="photo-gallery" id="photo-gallery"></div>
+      </div>
+
       <div class="igrid" id="igrid"></div>
       <div class="ntile" onclick="openEditNotes()">
         <div class="nl"><span>📝 Notes & Care</span><span style="color:var(--ac);font-size:10px;">tap to edit</span></div>
         <div class="ntx" id="dnotes">No notes yet.</div>
       </div>
+
+      <!-- HEALTH LOG -->
+      <div class="section-block">
+        <div class="section-block-title">💚 Health Log <span class="section-add" onclick="openAddHealthLog()">+ Log</span></div>
+        <div id="d-healthlog"><div style="color:var(--tx3);font-size:13px;">No health entries yet. Tap + Log to track how your plant is doing.</div></div>
+      </div>
+
+      <!-- FERTILIZER (optional) -->
+      <div class="section-block">
+        <div class="section-block-title">🌿 Fertilizer <span class="opt-badge">optional</span><span class="section-add" onclick="openAddFertilizer()">+ Log</span></div>
+        <div id="d-fertilizer"><div style="color:var(--tx3);font-size:13px;">No fertilizer logs yet.</div></div>
+      </div>
+
+      <!-- PROPAGATION (optional) -->
+      <div class="section-block">
+        <div class="section-block-title">🌱 Propagations <span class="opt-badge">optional</span><span class="section-add" onclick="openAddProp()">+ Add</span></div>
+        <div id="d-props"><div style="color:var(--tx3);font-size:13px;">No propagation records yet.</div></div>
+      </div>
+
+      <!-- WATERING HISTORY -->
       <div class="hs">
         <div class="ht">Watering History <span class="ha" onclick="openAddWater()">+ Add</span></div>
         <div class="hl" id="dhistory"></div>
@@ -355,7 +438,7 @@ body{font-family:'Jost',sans-serif;background:var(--bg);color:var(--tx);}
   </div>
 </div>
 
-<!-- FORM -->
+<!-- ADD/EDIT FORM -->
 <div class="scr" id="scr-form">
   <div class="fhdr"><div class="hbtn" id="fbk" onclick="showHome()">←</div><div class="ftitle" id="ftitle">New Plant</div></div>
   <div class="sa">
@@ -385,11 +468,25 @@ body{font-family:'Jost',sans-serif;background:var(--bg);color:var(--tx);}
       <div class="field"><label>Location</label><input type="text" id="floc" placeholder="e.g. Living room" autocomplete="off"/></div>
       <div class="field"><label>Acquired Date</label><input type="date" id="facq"/></div>
       <div class="field"><label>Vibe</label><select id="fmood"><option value="">None</option><option value="🌟 Star of the room">🌟 Star of the room</option><option value="😌 Chill & easy">😌 Chill & easy</option><option value="👑 High maintenance">👑 High maintenance</option><option value="💪 Survivor">💪 Survivor</option><option value="🌸 Pretty girl">🌸 Pretty girl</option><option value="🌵 Desert queen">🌵 Desert queen</option><option value="🌊 Moisture lover">🌊 Moisture lover</option></select></div>
+
+      <div class="section-divider">Optional Details</div>
+      <div class="field field-optional"><label>Fertilizer Frequency <span style="color:var(--tx3);font-weight:300;">(optional)</span></label>
+        <select id="ffert"><option value="">Not tracking</option><option value="14">Every 2 weeks</option><option value="30">Monthly</option><option value="45">Every 6 weeks</option><option value="60">Every 2 months</option><option value="90">Every 3 months</option></select>
+      </div>
+      <div class="field field-optional"><label>Propagation Notes <span style="color:var(--tx3);font-weight:300;">(optional)</span></label>
+        <input type="text" id="fprop" placeholder="e.g. Great for water propagation" autocomplete="off"/>
+      </div>
       <div class="field"><label>Notes & Care Tips</label><textarea id="fnotes" placeholder="Care tips, fun facts…"></textarea></div>
       <button class="sbtn" onclick="savePlant()">Save Plant 🌿</button>
       <div style="height:20px;"></div>
     </div>
   </div>
+</div>
+
+<!-- STATS SCREEN -->
+<div class="scr" id="scr-stats">
+  <div class="hdr"><div class="hdr-row"><div class="logo">Stats 📊</div><div class="hbtn" onclick="showHome()">🏡</div></div></div>
+  <div class="sa"><div class="stats-scr" id="stats-content"></div></div>
 </div>
 
 <!-- NOTIFICATIONS SCREEN -->
@@ -403,18 +500,26 @@ body{font-family:'Jost',sans-serif;background:var(--bg);color:var(--tx);}
     </div>
     <div class="nss">
       <div class="nss-t">🌅 Daily Garden Check</div>
-      <div class="nss-s">One notification each day at your chosen time — only fires when plants actually need watering that day.</div>
+      <div class="nss-s">One notification each day at your chosen time — only fires when plants actually need watering.</div>
       <div class="field" style="margin-bottom:6px;"><label>Daily reminder time</label><input type="time" id="dtime" value="08:00" onchange="saveDT()"/></div>
-      <div style="font-size:12px;color:var(--tx3);">⚠️ For best results: add Leafy to your home screen and open it at least once a day.</div>
+      <div style="font-size:12px;color:var(--tx3);">⚠️ Add Leafy to home screen and open it at least once a day for best results.</div>
     </div>
     <div class="nss">
       <div class="nss-t">🪴 Per-Plant Reminders</div>
-      <div class="nss-s">Set a specific time for each plant. You'll get a notification on the exact day that plant needs water.</div>
+      <div class="nss-s">Each plant fires its own reminder on the exact day it needs water, at the time you choose.</div>
       <div id="pplist"></div>
     </div>
+    <div class="nss">
+      <div class="nss-t">📸 Photo Check-In Reminders</div>
+      <div class="nss-s">Get reminded every 2 months to take a new photo so you can compare your plant's growth over time.</div>
+      <div class="trow" style="margin-bottom:0;border:none;padding:0 0 4px;" onclick="togglePhotoReminders()">
+        <div class="tinfo"><div class="ttitle" style="font-size:14px;">Photo reminders</div><div class="tsub" id="photo-reminder-sub">Off</div></div>
+        <div class="ttrack" id="photo-reminder-tog"><div class="tthumb"></div></div>
+      </div>
+    </div>
     <div class="nss" style="background:rgba(82,184,232,.04);border-color:rgba(82,184,232,.15);">
-      <div class="nss-t" style="font-size:17px;">💡 How it works</div>
-      <div style="font-size:13px;color:var(--tx2);line-height:1.75;"><strong style="color:var(--tx)">Local notifications</strong> — no internet needed after setup. The app schedules them directly on your phone.<br><br><strong style="color:var(--tx)">For best results:</strong><br>• Add Leafy to home screen (important!)<br>• Open it at least once a day<br>• Allow notifications when prompted<br><br>Notifications fire even with screen off as long as the app was opened that day.</div>
+      <div class="nss-t" style="font-size:17px;">💡 How notifications work</div>
+      <div style="font-size:13px;color:var(--tx2);line-height:1.75;"><strong style="color:var(--tx)">These are local notifications</strong> — scheduled directly on your phone, no internet needed after setup.<br><br><strong style="color:var(--tx)">For best results:</strong><br>• Add Leafy to your home screen<br>• Open the app at least once a day<br>• Allow notifications when prompted<br><br>Notifications fire even with your screen off as long as you opened the app that day.</div>
     </div>
   </div></div>
 </div>
@@ -436,6 +541,7 @@ body{font-family:'Jost',sans-serif;background:var(--bg);color:var(--tx);}
     <div class="tcard" data-icon="🪲"><div class="ttag" style="background:rgba(224,104,88,.12);color:var(--dg);">Pests</div><div class="ttitle2">Check Under the Leaves</div><div class="ttx">Spider mites and mealybugs hide under leaves. Wipe with a damp cloth monthly and use diluted neem oil as a natural preventative.</div></div>
     <div class="tcard" data-icon="💨"><div class="ttag" style="background:rgba(109,190,69,.12);color:var(--ac2);">Humidity</div><div class="ttitle2">Group Plants Together</div><div class="ttx">Plants release moisture through transpiration. Grouping them creates a natural humidity microclimate — great for tropical houseplants.</div></div>
     <div class="tcard" data-icon="🌊"><div class="ttag" style="background:rgba(82,184,232,.12);color:var(--wt2);">Water Quality</div><div class="ttitle2">Let Tap Water Sit Overnight</div><div class="ttx">Sensitive plants hate fluoride. Room-temperature water that has sat overnight is much gentler on your plants' roots and leaves.</div></div>
+    <div class="tcard" data-icon="🌿"><div class="ttag" style="background:rgba(109,190,69,.12);color:var(--ac2);">Fertilizing</div><div class="ttitle2">Feed During Growing Season</div><div class="ttx">Most houseplants only need fertilizer in spring and summer. A balanced liquid fertilizer once a month is plenty. Stop feeding entirely in fall and winter.</div></div>
   </div>
 </div>
 
@@ -466,7 +572,6 @@ body{font-family:'Jost',sans-serif;background:var(--bg);color:var(--tx);}
 const SUPA_URL = 'https://bnwbvcmdikjpxqfdkyzl.supabase.co';
 const SUPA_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJud2J2Y21kaWtqcHhxZmRreXpsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzYwMDAyNzAsImV4cCI6MjA5MTU3NjI3MH0.CorWdjFa2xOqeeJiP7EqZ0xpsEcFPOF5jOSm8hYbx_I';
 
-// ── Supabase helpers ──
 async function sbFetch(path, opts={}) {
   const headers = {
     'apikey': SUPA_KEY,
@@ -475,17 +580,12 @@ async function sbFetch(path, opts={}) {
     'Prefer': opts.prefer || ''
   };
   const res = await fetch(SUPA_URL + path, { ...opts, headers });
-  if (!res.ok && res.status !== 404) {
-    const txt = await res.text().catch(()=>'');
-    console.warn('Supabase error', res.status, txt);
-  }
   if (res.status === 204 || res.status === 201) return null;
   return res.json().catch(()=>null);
 }
 
-// ── Anonymous sign-in — persistent device identity ──
+// ── Anonymous sign-in with token refresh ──
 async function sbSignIn() {
-  // Reuse valid stored session
   const stored = localStorage.getItem('lfy_sb_session');
   if (stored) {
     try {
@@ -493,10 +593,9 @@ async function sbSignIn() {
       const payload = JSON.parse(atob(sess.access_token.split('.')[1]));
       if (payload.exp * 1000 > Date.now() + 120000) {
         window._sbToken = sess.access_token;
-        window._userId = sess.user?.id || sess.user_id;
+        window._userId = sess.user?.id;
         return window._userId;
       }
-      // Try refresh token
       if (sess.refresh_token) {
         const r = await fetch(SUPA_URL + '/auth/v1/token?grant_type=refresh_token', {
           method: 'POST',
@@ -515,7 +614,6 @@ async function sbSignIn() {
       }
     } catch(e) {}
   }
-  // Sign in anonymously
   try {
     const res = await fetch(SUPA_URL + '/auth/v1/signup', {
       method: 'POST',
@@ -530,296 +628,252 @@ async function sbSignIn() {
       localStorage.setItem('lfy_sb_session', JSON.stringify(data));
       return window._userId;
     }
-    throw new Error('no token');
-  } catch(e) {
-    // Fallback: stable local ID — app works fully offline
-    const localId = localStorage.getItem('lfy_local_uid') || ('dev_' + Date.now().toString(36));
-    localStorage.setItem('lfy_local_uid', localId);
-    window._userId = localId;
-    window._sbToken = null;
-    return localId;
-  }
+  } catch(e) {}
+  const localId = localStorage.getItem('lfy_local_uid') || ('dev_' + Date.now().toString(36));
+  localStorage.setItem('lfy_local_uid', localId);
+  window._userId = localId;
+  window._sbToken = null;
+  return localId;
 }
 
 // ════════════════════════════════════════
-//  DATA — localStorage (fast) + Supabase (cloud)
-//  Storage keys: lfy_p / lfy_h / lfy_st / lfy_ns
-//  Her existing plants are preserved.
+//  DATA — localStorage + Supabase cloud
+//  Keys preserved: lfy_p / lfy_h / lfy_st / lfy_ns
 // ════════════════════════════════════════
 let P  = JSON.parse(localStorage.getItem('lfy_p')  || '[]');
 let H  = JSON.parse(localStorage.getItem('lfy_h')  || '{}');
 let ST = JSON.parse(localStorage.getItem('lfy_st') || '{"n":0,"last":""}');
-let NS = JSON.parse(localStorage.getItem('lfy_ns') || '{"on":false,"dt":"08:00","pp":{}}');
-let _syncing = false;
+let NS = JSON.parse(localStorage.getItem('lfy_ns') || '{"on":false,"dt":"08:00","pp":{},"photoReminders":false}');
+// Extra data stored separately for performance
+let HEALTH = JSON.parse(localStorage.getItem('lfy_health') || '{}');  // plantId → [{status,note,date}]
+let FERT   = JSON.parse(localStorage.getItem('lfy_fert')   || '{}');  // plantId → [{date,note}]
+let PROPS  = JSON.parse(localStorage.getItem('lfy_props')  || '{}');  // plantId → [{date,method,status,note}]
+let PHOTOS = JSON.parse(localStorage.getItem('lfy_photos') || '{}');  // plantId → [{url,date,path}]
 
-// Save locally always — fast, instant
 function saveLocal() {
-  localStorage.setItem('lfy_p',  JSON.stringify(P));
-  localStorage.setItem('lfy_h',  JSON.stringify(H));
-  localStorage.setItem('lfy_st', JSON.stringify(ST));
-  localStorage.setItem('lfy_ns', JSON.stringify(NS));
+  localStorage.setItem('lfy_p',      JSON.stringify(P));
+  localStorage.setItem('lfy_h',      JSON.stringify(H));
+  localStorage.setItem('lfy_st',     JSON.stringify(ST));
+  localStorage.setItem('lfy_ns',     JSON.stringify(NS));
+  localStorage.setItem('lfy_health', JSON.stringify(HEALTH));
+  localStorage.setItem('lfy_fert',   JSON.stringify(FERT));
+  localStorage.setItem('lfy_props',  JSON.stringify(PROPS));
+  localStorage.setItem('lfy_photos', JSON.stringify(PHOTOS));
 }
 
-// Save a single plant to Supabase
-async function sbSavePlant(plant) {
-  if (!window._userId) return;
-  const row = {
-    id: plant.id,
-    user_id: window._userId,
-    name: plant.name,
-    nick: plant.nick || null,
-    emoji: plant.emoji,
-    species: plant.species || null,
-    freq: plant.freq,
-    sun: plant.sun || null,
-    pot: plant.pot || null,
-    location: plant.location || null,
-    notes: plant.notes || null,
-    mood: plant.mood || null,
-    acquired: plant.acquired || null,
-    last_watered: plant.lastWatered || null,
-    added_date: plant.addedDate || null
-  };
+// ── Supabase data operations ──
+async function sbSavePlant(p) {
+  if (!window._sbToken) return;
   await sbFetch('/rest/v1/plants', {
-    method: 'POST',
-    prefer: 'resolution=merge-duplicates',
-    body: JSON.stringify(row)
-  });
-}
-
-// Delete a plant from Supabase
-async function sbDeletePlant(plantId) {
-  if (!window._userId) return;
-  await sbFetch(`/rest/v1/plants?id=eq.${plantId}&user_id=eq.${window._userId}`, { method: 'DELETE' });
-  await sbFetch(`/rest/v1/watering_history?plant_id=eq.${plantId}&user_id=eq.${window._userId}`, { method: 'DELETE' });
-  await sbFetch(`/rest/v1/notif_schedules?plant_id=eq.${plantId}&user_id=eq.${window._userId}`, { method: 'DELETE' });
-}
-
-// Save watering history entry
-async function sbSaveHistory(plantId, dateStr) {
-  if (!window._userId) return;
-  await sbFetch('/rest/v1/watering_history', {
-    method: 'POST',
-    prefer: 'resolution=ignore-duplicates',
-    body: JSON.stringify({ plant_id: plantId, user_id: window._userId, watered_on: dateStr })
-  });
-}
-
-// Save notification schedule
-async function sbSaveSchedule(plantId, sched) {
-  if (!window._userId) return;
-  const id = window._userId + '_' + (plantId || 'daily');
-  await sbFetch('/rest/v1/notif_schedules', {
-    method: 'POST',
-    prefer: 'resolution=merge-duplicates',
+    method: 'POST', prefer: 'resolution=merge-duplicates',
     body: JSON.stringify({
-      id,
-      user_id: window._userId,
-      plant_id: plantId || null,
-      days: sched.days || null,
-      time: sched.time || null,
-      enabled: sched.on !== false,
-      daily_time: NS.dt || '08:00'
+      id:p.id, user_id:window._userId, name:p.name, nick:p.nick||null,
+      emoji:p.emoji, species:p.species||null, freq:p.freq,
+      sun:p.sun||null, pot:p.pot||null, location:p.location||null,
+      notes:p.notes||null, mood:p.mood||null, acquired:p.acquired||null,
+      last_watered:p.lastWatered||null, added_date:p.addedDate||null,
+      fert_freq:p.fertFreq||null, prop_notes:p.propNotes||null
     })
   });
 }
 
-// Load all data from Supabase (on startup)
-async function sbLoadAll() {
-  if (!window._userId) return false;
-  try {
-    // Load plants
-    const plants = await sbFetch(`/rest/v1/plants?user_id=eq.${window._userId}&order=added_date.asc`);
-    if (!plants || !plants.length) return false; // nothing in cloud yet
-
-    // Load history
-    const hist = await sbFetch(`/rest/v1/watering_history?user_id=eq.${window._userId}&order=watered_on.desc`);
-
-    // Load notif schedules
-    const scheds = await sbFetch(`/rest/v1/notif_schedules?user_id=eq.${window._userId}`);
-
-    // Map plants
-    P = plants.map(r => ({
-      id: r.id, name: r.name, nick: r.nick, emoji: r.emoji,
-      species: r.species, freq: r.freq, sun: r.sun, pot: r.pot,
-      location: r.location, notes: r.notes, mood: r.mood,
-      acquired: r.acquired, lastWatered: r.last_watered,
-      addedDate: r.added_date
-    }));
-
-    // Map history
-    H = {};
-    if (hist) {
-      hist.forEach(r => {
-        if (!H[r.plant_id]) H[r.plant_id] = [];
-        if (!H[r.plant_id].includes(r.watered_on)) H[r.plant_id].push(r.watered_on);
-      });
-    }
-
-    // Map notif schedules
-    if (scheds) {
-      scheds.forEach(r => {
-        if (r.plant_id) {
-          NS.pp[r.plant_id] = { on: r.enabled, days: r.days, time: r.time };
-        }
-        if (r.daily_time) NS.dt = r.daily_time;
-      });
-    }
-
-    saveLocal();
-    return true;
-  } catch(e) {
-    console.warn('Cloud load failed, using local data:', e.message);
-    return false;
-  }
+async function sbDeletePlant(id) {
+  if (!window._sbToken) return;
+  await sbFetch(`/rest/v1/plants?id=eq.${id}&user_id=eq.${window._userId}`, {method:'DELETE'});
+  await sbFetch(`/rest/v1/watering_history?plant_id=eq.${id}&user_id=eq.${window._userId}`, {method:'DELETE'});
+  await sbFetch(`/rest/v1/notif_schedules?plant_id=eq.${id}&user_id=eq.${window._userId}`, {method:'DELETE'});
+  await sbFetch(`/rest/v1/plant_health_log?plant_id=eq.${id}&user_id=eq.${window._userId}`, {method:'DELETE'});
+  await sbFetch(`/rest/v1/fertilizer_log?plant_id=eq.${id}&user_id=eq.${window._userId}`, {method:'DELETE'});
+  await sbFetch(`/rest/v1/propagations?plant_id=eq.${id}&user_id=eq.${window._userId}`, {method:'DELETE'});
+  // Photos deleted separately via storage API
 }
 
-// Upload any existing local plants to cloud (migration on first login)
+async function sbSaveHistory(plantId, dateStr) {
+  if (!window._sbToken) return;
+  await sbFetch('/rest/v1/watering_history', {
+    method:'POST', prefer:'resolution=ignore-duplicates',
+    body: JSON.stringify({plant_id:plantId, user_id:window._userId, watered_on:dateStr})
+  });
+}
+
+async function sbSaveSchedule(plantId, sched) {
+  if (!window._sbToken) return;
+  const id = window._userId + '_' + (plantId || 'daily');
+  await sbFetch('/rest/v1/notif_schedules', {
+    method:'POST', prefer:'resolution=merge-duplicates',
+    body: JSON.stringify({
+      id, user_id:window._userId, plant_id:plantId||null,
+      days:sched.days||null, time:sched.time||null,
+      enabled:sched.on!==false, daily_time:NS.dt||'08:00'
+    })
+  });
+}
+
+async function sbSaveHealthLog(plantId, entry) {
+  if (!window._sbToken) return;
+  await sbFetch('/rest/v1/plant_health_log', {
+    method:'POST', prefer:'resolution=ignore-duplicates',
+    body: JSON.stringify({plant_id:plantId, user_id:window._userId, status:entry.status, note:entry.note||null, logged_on:entry.date})
+  });
+}
+
+async function sbSaveFertilizer(plantId, entry) {
+  if (!window._sbToken) return;
+  await sbFetch('/rest/v1/fertilizer_log', {
+    method:'POST', prefer:'resolution=ignore-duplicates',
+    body: JSON.stringify({plant_id:plantId, user_id:window._userId, logged_on:entry.date, note:entry.note||null})
+  });
+}
+
+async function sbSaveProp(plantId, entry) {
+  if (!window._sbToken) return;
+  await sbFetch('/rest/v1/propagations', {
+    method:'POST', prefer:'resolution=ignore-duplicates',
+    body: JSON.stringify({plant_id:plantId, user_id:window._userId, started_on:entry.date, method:entry.method||null, status:entry.status||'Growing', note:entry.note||null})
+  });
+}
+
+// ── Photo upload to Supabase Storage ──
+async function sbUploadPhoto(plantId, file) {
+  if (!window._sbToken) return null;
+  try {
+    const ext = file.name.split('.').pop() || 'jpg';
+    const path = `${window._userId}/${plantId}/${Date.now()}.${ext}`;
+    const res = await fetch(`${SUPA_URL}/storage/v1/object/plant-photos/${path}`, {
+      method: 'POST',
+      headers: { 'apikey': SUPA_KEY, 'Authorization': 'Bearer ' + window._sbToken, 'Content-Type': file.type },
+      body: file
+    });
+    if (!res.ok) throw new Error('upload failed');
+    const url = `${SUPA_URL}/storage/v1/object/public/plant-photos/${path}`;
+    // Save reference to DB
+    await sbFetch('/rest/v1/plant_photos', {
+      method:'POST', prefer:'resolution=ignore-duplicates',
+      body: JSON.stringify({plant_id:plantId, user_id:window._userId, url, path, taken_on:today()})
+    });
+    return { url, path, date: today() };
+  } catch(e) { return null; }
+}
+
+// ── Load all data from Supabase ──
+async function sbLoadAll() {
+  if (!window._sbToken) return false;
+  try {
+    const uid = window._userId;
+    const [plants, hist, scheds, health, fert, props, photos] = await Promise.all([
+      sbFetch(`/rest/v1/plants?user_id=eq.${uid}&order=added_date.asc`),
+      sbFetch(`/rest/v1/watering_history?user_id=eq.${uid}&order=watered_on.desc`),
+      sbFetch(`/rest/v1/notif_schedules?user_id=eq.${uid}`),
+      sbFetch(`/rest/v1/plant_health_log?user_id=eq.${uid}&order=logged_on.desc`),
+      sbFetch(`/rest/v1/fertilizer_log?user_id=eq.${uid}&order=logged_on.desc`),
+      sbFetch(`/rest/v1/propagations?user_id=eq.${uid}&order=started_on.desc`),
+      sbFetch(`/rest/v1/plant_photos?user_id=eq.${uid}&order=taken_on.desc`)
+    ]);
+    if (!plants || !plants.length) return false;
+    P = plants.map(r => ({id:r.id,name:r.name,nick:r.nick,emoji:r.emoji,species:r.species,freq:r.freq,sun:r.sun,pot:r.pot,location:r.location,notes:r.notes,mood:r.mood,acquired:r.acquired,lastWatered:r.last_watered,addedDate:r.added_date,fertFreq:r.fert_freq,propNotes:r.prop_notes}));
+    H = {};
+    if (hist) hist.forEach(r => { if(!H[r.plant_id])H[r.plant_id]=[]; if(!H[r.plant_id].includes(r.watered_on))H[r.plant_id].push(r.watered_on); });
+    if (scheds) scheds.forEach(r => { if(r.plant_id)NS.pp[r.plant_id]={on:r.enabled,days:r.days,time:r.time}; if(r.daily_time)NS.dt=r.daily_time; });
+    HEALTH = {};
+    if (health) health.forEach(r => { if(!HEALTH[r.plant_id])HEALTH[r.plant_id]=[]; HEALTH[r.plant_id].push({status:r.status,note:r.note,date:r.logged_on}); });
+    FERT = {};
+    if (fert) fert.forEach(r => { if(!FERT[r.plant_id])FERT[r.plant_id]=[]; FERT[r.plant_id].push({date:r.logged_on,note:r.note}); });
+    PROPS = {};
+    if (props) props.forEach(r => { if(!PROPS[r.plant_id])PROPS[r.plant_id]=[]; PROPS[r.plant_id].push({date:r.started_on,method:r.method,status:r.status,note:r.note}); });
+    PHOTOS = {};
+    if (photos) photos.forEach(r => { if(!PHOTOS[r.plant_id])PHOTOS[r.plant_id]=[]; PHOTOS[r.plant_id].push({url:r.url,path:r.path,date:r.taken_on}); });
+    saveLocal();
+    return true;
+  } catch(e) { return false; }
+}
+
 async function sbMigrateLocal() {
-  if (!window._userId || !P.length) return;
+  if (!window._sbToken || !P.length) return;
   const existing = await sbFetch(`/rest/v1/plants?user_id=eq.${window._userId}&select=id`);
-  if (existing && existing.length > 0) return; // already have cloud data
-  // Upload all local plants
-  showSyncBadge('Syncing to cloud…');
-  for (const p of P) { await sbSavePlant(p); }
-  for (const [pid, dates] of Object.entries(H)) {
-    for (const d of dates) { await sbSaveHistory(pid, d); }
-  }
-  for (const [pid, s] of Object.entries(NS.pp)) {
-    if (s?.on) await sbSaveSchedule(pid, s);
-  }
+  if (existing && existing.length > 0) return;
+  showSyncBadge('☁️ Syncing…');
+  for (const p of P) await sbSavePlant(p);
+  for (const [pid, dates] of Object.entries(H)) for (const d of dates) await sbSaveHistory(pid, d);
+  for (const [pid, s] of Object.entries(NS.pp)) if (s?.on) await sbSaveSchedule(pid, s);
   showSyncBadge('✅ Synced!');
   setTimeout(hideSyncBadge, 2000);
 }
 
 function showSyncBadge(msg) {
   let el = document.getElementById('sync-badge');
-  if (!el) {
-    el = document.createElement('div');
-    el.id = 'sync-badge';
-    el.style.cssText = 'position:fixed;top:12px;right:12px;background:var(--sf2);border:1px solid var(--bd);border-radius:20px;padding:6px 14px;font-size:12px;color:var(--ac2);z-index:600;';
-    document.body.appendChild(el);
-  }
-  el.textContent = msg;
-  el.style.display = 'block';
+  if (!el) { el = document.createElement('div'); el.id='sync-badge'; el.style.cssText='position:fixed;top:14px;right:14px;background:var(--sf2);border:1px solid var(--bd);border-radius:20px;padding:6px 14px;font-size:12px;color:var(--ac2);z-index:600;transition:opacity .3s;'; document.body.appendChild(el); }
+  el.textContent = msg; el.style.opacity = '1'; el.style.display = 'block';
 }
-function hideSyncBadge() {
-  const el = document.getElementById('sync-badge');
-  if (el) el.style.display = 'none';
-}
-
-// Combined save — local instantly, cloud async
-function save() {
-  saveLocal();
-}
-
-async function saveAndSync(plant, histDates) {
-  saveLocal();
-  if (!window._userId) return;
-  if (plant) await sbSavePlant(plant);
-  if (plant && histDates) {
-    for (const d of histDates) { await sbSaveHistory(plant.id, d); }
-  }
-}
+function hideSyncBadge() { const el = document.getElementById('sync-badge'); if (el) { el.style.opacity='0'; setTimeout(()=>el.style.display='none',300); } }
 
 // ════════════════════════════════════════
 //  UTILS
 // ════════════════════════════════════════
 const uid   = () => Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const today = () => new Date().toISOString().split('T')[0];
-const fmtD  = d => d?new Date(d+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}):'—';
-const ago   = d=>{if(!d)return'—';const diff=Math.floor((new Date()-new Date(d+'T12:00:00'))/86400000);return diff===0?'today':diff===1?'yesterday':diff<0?`in ${Math.abs(diff)}d`:`${diff}d ago`;};
-const fmt12 = t=>{if(!t)return'';const[h,m]=t.split(':').map(Number);return`${(h%12)||12}:${m.toString().padStart(2,'0')} ${h>=12?'PM':'AM'}`;};
-const greet = ()=>{const h=new Date().getHours();return h<12?'Good morning,':h<17?'Good afternoon,':'Good evening,';};
+const fmtD  = d => d ? new Date(d+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}) : '—';
+const ago   = d => { if(!d)return'—'; const diff=Math.floor((new Date()-new Date(d+'T12:00:00'))/86400000); return diff===0?'today':diff===1?'yesterday':diff<0?`in ${Math.abs(diff)}d`:`${diff}d ago`; };
+const fmt12 = t => { if(!t)return''; const[h,m]=t.split(':').map(Number); return `${(h%12)||12}:${m.toString().padStart(2,'0')} ${h>=12?'PM':'AM'}`; };
+const greet = () => { const h=new Date().getHours(); return h<12?'Good morning,':h<17?'Good afternoon,':'Good evening,'; };
 
-function du(p){
-  if(!p.lastWatered)return -999;
-  const next=new Date(new Date(p.lastWatered+'T12:00:00').getTime()+p.freq*86400000);
-  return Math.ceil((next-new Date())/86400000);
+function du(p) {
+  if (!p.lastWatered) return -999;
+  return Math.ceil((new Date(p.lastWatered+'T12:00:00').getTime()+p.freq*86400000-Date.now())/86400000);
 }
-function ws(p){
+function ws(p) {
   const d=du(p);
-  if(!p.lastWatered)return{lbl:'Needs water!',cls:'overdue',bc:'blt'};
-  if(d<0)return{lbl:`${Math.abs(d)}d overdue`,cls:'overdue',bc:'blt'};
-  if(d===0)return{lbl:'Water today!',cls:'thirsty',bc:'bnw'};
-  if(d===1)return{lbl:'Tomorrow',cls:'thirsty',bc:'bsn'};
-  return{lbl:`in ${d}d`,cls:'happy',bc:'bok'};
+  if (!p.lastWatered) return {lbl:'Needs water!',cls:'overdue',bc:'blt'};
+  if (d<0) return {lbl:`${Math.abs(d)}d overdue`,cls:'overdue',bc:'blt'};
+  if (d===0) return {lbl:'Water today!',cls:'thirsty',bc:'bnw'};
+  if (d===1) return {lbl:'Tomorrow',cls:'thirsty',bc:'bsn'};
+  return {lbl:`in ${d}d`,cls:'happy',bc:'bok'};
 }
-function getH(id){return(H[id]||[]).slice().sort((a,b)=>b>a?1:-1);}
-function curP(){return P.find(x=>x.id===cid);}
+function getH(id) { return (H[id]||[]).slice().sort((a,b)=>b>a?1:-1); }
+function curP() { return P.find(x=>x.id===cid); }
 
-let cid=null,eid=null,sEmoji='🪴',sFreq=3,moFn=null;
+let cid=null, eid=null, sEmoji='🪴', sFreq=3, moFn=null;
 
 // ════════════════════════════════════════
-//  TOAST + RIPPLE
+//  TOAST + RIPPLE + CONFETTI
 // ════════════════════════════════════════
 let tT;
-function toast(msg,t=''){
-  const el=document.getElementById('toast');
-  el.className='toast'+(t?' '+t:'');el.textContent=msg;el.classList.add('show');
-  clearTimeout(tT);tT=setTimeout(()=>el.classList.remove('show'),2800);
-}
-function ripple(e){
-  const d=document.createElement('div');d.className='rip';
-  d.style.cssText=`width:60px;height:60px;left:${e.clientX-30}px;top:${e.clientY-30}px;`;
-  document.getElementById('rw').appendChild(d);setTimeout(()=>d.remove(),700);
-}
-
-// ════════════════════════════════════════
-//  CONFETTI
-// ════════════════════════════════════════
-const CF_COLORS=['#6dbe45','#a8dc72','#52b8e8','#e8c44a','#e06858','#d4f0a8','#8dd4f8','#fff'];
-function confetti(x,y){
-  const wrap=document.getElementById('cfwrap');
-  for(let i=0;i<38;i++){
-    const el=document.createElement('div');el.className='cf';
-    const size=Math.random()*8+4;
-    const color=CF_COLORS[Math.floor(Math.random()*CF_COLORS.length)];
-    const startX=x+(Math.random()-0.5)*160;
-    const dur=Math.random()*1.2+0.8;
-    const delay=Math.random()*0.3;
-    el.style.cssText=`left:${startX}px;top:${y}px;width:${size}px;height:${size}px;background:${color};border-radius:${Math.random()>.5?'50%':'2px'};animation-duration:${dur}s;animation-delay:${delay}s;`;
-    wrap.appendChild(el);
-    setTimeout(()=>el.remove(),(dur+delay)*1000+100);
-  }
+function toast(msg,t='') { const el=document.getElementById('toast'); el.className='toast'+(t?' '+t:''); el.textContent=msg; el.classList.add('show'); clearTimeout(tT); tT=setTimeout(()=>el.classList.remove('show'),2800); }
+function ripple(e) { const d=document.createElement('div'); d.className='rip'; d.style.cssText=`width:60px;height:60px;left:${e.clientX-30}px;top:${e.clientY-30}px;`; document.getElementById('rw').appendChild(d); setTimeout(()=>d.remove(),700); }
+const CF=['#6dbe45','#a8dc72','#52b8e8','#e8c44a','#e06858','#d4f0a8','#8dd4f8','#fff'];
+function confetti(x,y) {
+  const w=document.getElementById('cfwrap');
+  for(let i=0;i<38;i++){const el=document.createElement('div');el.className='cf';const sz=Math.random()*8+4,c=CF[Math.floor(Math.random()*CF.length)],sx=x+(Math.random()-.5)*160,dur=Math.random()*1.2+.8,del=Math.random()*.3;el.style.cssText=`left:${sx}px;top:${y}px;width:${sz}px;height:${sz}px;background:${c};border-radius:${Math.random()>.5?'50%':'2px'};animation-duration:${dur}s;animation-delay:${del}s;`;w.appendChild(el);setTimeout(()=>el.remove(),(dur+del)*1000+100);}
 }
 
 // ════════════════════════════════════════
 //  SCREENS
 // ════════════════════════════════════════
-function showScr(n){
+function showScr(n) {
   document.querySelectorAll('.scr').forEach(s=>s.classList.remove('on'));
   document.getElementById('scr-'+n).classList.add('on');
   document.querySelectorAll('.ni').forEach(x=>x.classList.remove('on'));
-  const nv=document.getElementById('ni-'+n);if(nv)nv.classList.add('on');
+  const nv=document.getElementById('ni-'+n); if(nv) nv.classList.add('on');
 }
 
 // ════════════════════════════════════════
 //  HOME
 // ════════════════════════════════════════
-function showHome(){renderHome();showScr('home');}
-function renderHome(){
-  document.getElementById('greet').textContent=greet();
-  document.getElementById('hcnt').textContent=P.length;
+function showHome() { renderHome(); showScr('home'); }
+function renderHome() {
+  document.getElementById('greet').textContent = greet();
+  document.getElementById('hcnt').textContent = P.length;
   renderNB();
-  const happy=P.filter(p=>du(p)>0).length;
-  const pct=P.length?Math.round((happy/P.length)*100):100;
-  document.getElementById('ghpct').textContent=P.length?pct+'%':'—';
-  document.getElementById('ghfill').style.width=P.length?pct+'%':'0%';
-  const late=P.filter(p=>du(p)<0).length;
-  const now2=P.filter(p=>du(p)===0).length;
-  document.getElementById('ghsegs').innerHTML=`<div class="gh-seg"><span>🟢</span>${happy} happy</div><div class="gh-seg"><span>💧</span>${now2} thirsty</div><div class="gh-seg"><span>🔴</span>${late} overdue</div>`;
-  const need=P.filter(p=>du(p)<=0);
-  const tb=document.getElementById('tban');
-  if(!need.length){
-    tb.className='tb happy';
-    document.getElementById('ttag').textContent='🌿 Garden Status';
-    document.getElementById('ticon').textContent='✅';
-    document.getElementById('tmain').textContent='All plants are happy!';
-    document.getElementById('tsub').textContent='Tap to see upcoming schedule →';
-  }else{
-    const od=need.filter(p=>du(p)<0);
-    tb.className='tb '+(od.length?'overdue':'thirsty');
+  const happy=P.filter(p=>du(p)>0).length, pct=P.length?Math.round((happy/P.length)*100):100;
+  document.getElementById('ghpct').textContent = P.length?pct+'%':'—';
+  document.getElementById('ghfill').style.width = P.length?pct+'%':'0%';
+  const late=P.filter(p=>du(p)<0).length, now2=P.filter(p=>du(p)===0).length;
+  document.getElementById('ghsegs').innerHTML = `<div class="gh-seg"><span>🟢</span>${happy} happy</div><div class="gh-seg"><span>💧</span>${now2} thirsty</div><div class="gh-seg"><span>🔴</span>${late} overdue</div>`;
+  const need=P.filter(p=>du(p)<=0), tb=document.getElementById('tban');
+  if (!need.length) {
+    tb.className='tb happy'; document.getElementById('ttag').textContent='🌿 Garden Status'; document.getElementById('ticon').textContent='✅';
+    document.getElementById('tmain').textContent='All plants are happy!'; document.getElementById('tsub').textContent='Tap to see upcoming schedule →';
+  } else {
+    const od=need.filter(p=>du(p)<0); tb.className='tb '+(od.length?'overdue':'thirsty');
     document.getElementById('ttag').textContent=od.length?'🔴 Overdue':'💧 Needs Water';
     document.getElementById('ticon').textContent=od.length?'⚠️':'💧';
     document.getElementById('tmain').textContent=need.slice(0,3).map(p=>p.emoji+' '+(p.nick||p.name)).join(', ')+(need.length>3?` +${need.length-3} more`:'');
@@ -829,25 +883,27 @@ function renderHome(){
   document.getElementById('stdy').textContent=P.filter(p=>p.lastWatered===today()).length;
   document.getElementById('sstr').textContent='🔥'+ST.n;
   const grid=document.getElementById('pgrid');
-  if(!P.length){
-    grid.style.display='block';
-    grid.innerHTML=`<div class="empty"><span class="emj">🌱</span><div class="etitle">Your garden awaits</div><div class="esub">Tap <strong>+</strong> to add your first plant 🌿</div></div>`;
-    return;
-  }
-  grid.style.display='grid';grid.innerHTML='';
-  [...P].sort((a,b)=>du(a)-du(b)).forEach(p=>{
-    const w=ws(p),d=du(p);
+  if (!P.length) { grid.style.display='block'; grid.innerHTML=`<div class="empty"><span class="emj">🌱</span><div class="etitle">Your garden awaits</div><div class="esub">Tap <strong>+</strong> to add your first plant 🌿</div></div>`; return; }
+  grid.style.display='grid'; grid.innerHTML='';
+  [...P].sort((a,b)=>du(a)-du(b)).forEach(p => {
+    const w=ws(p), d=du(p);
     const pct2=p.lastWatered?Math.min(100,Math.max(0,((p.freq-d)/p.freq)*100)):100;
     const bc=d<0?'blt2':d<=1?'bsn2':'bok2';
-    const bell=NS.pp[p.id]?.on?'<div class="pc-bell">🔔</div>':'';
+    const bell=NS.pp[p.id]?.on?`<div class="pc-bell">🔔</div>`:'';
+    const photos=PHOTOS[p.id]||[], latestPhoto=photos.length?photos.sort((a,b)=>b.date>a.date?1:-1)[0]:null;
+    const photoHtml=latestPhoto
+      ?`<img class="pc-photo" src="${latestPhoto.url}" alt="${p.name}" loading="lazy" onerror="this.style.display='none';this.nextSibling.style.display='flex'"><div class="pc-photo-placeholder" style="display:none">${p.emoji}</div>`
+      :`<div class="pc-photo-placeholder">${p.emoji}</div>`;
     grid.innerHTML+=`<div class="pc ${w.cls}" id="pc-${p.id}" onclick="showDetail('${p.id}')">
       <div class="qw" onclick="event.stopPropagation();qWater('${p.id}',event)">💧</div>
       ${bell}
-      <span class="pc-em">${p.emoji}</span>
-      <div class="pc-nm">${p.nick||p.name}</div>
-      <div class="pc-sp">${p.species||(p.nick?p.name:'No species')}</div>
-      <span class="badge ${w.bc}">💧 ${w.lbl}</span>
-      <div class="pbar"><div class="pbf ${bc}" style="width:${pct2}%"></div></div>
+      ${photoHtml}
+      <div class="pc-body">
+        <div class="pc-nm">${p.nick||p.name}</div>
+        <div class="pc-sp">${p.species||(p.nick?p.name:'No species')}</div>
+        <span class="badge ${w.bc}">💧 ${w.lbl}</span>
+        <div class="pbar"><div class="pbf ${bc}" style="width:${pct2}%"></div></div>
+      </div>
     </div>`;
   });
 }
@@ -855,234 +911,427 @@ function renderHome(){
 // ════════════════════════════════════════
 //  DETAIL
 // ════════════════════════════════════════
-function showDetail(id){cid=id;renderDetail();showScr('detail');}
-function renderDetail(){
-  const p=curP();if(!p)return;
+function showDetail(id) { cid=id; renderDetail(); showScr('detail'); }
+function renderDetail() {
+  const p=curP(); if(!p) return;
+  // Hero — photo or emoji
+  const photos=(PHOTOS[cid]||[]).sort((a,b)=>b.date>a.date?1:-1);
+  const dh=document.getElementById('dh');
+  const existingImg=dh.querySelector('.dh-photo');
+  if (existingImg) existingImg.remove();
+  const rings=document.getElementById('d-rings');
+  if (photos.length) {
+    rings.style.display='none';
+    document.getElementById('dem').style.display='none';
+    const img=document.createElement('img'); img.className='dh-photo'; img.src=photos[0].url; img.alt=p.name;
+    img.onerror=()=>{img.remove();rings.style.display='flex';document.getElementById('dem').style.display='block';};
+    dh.insertBefore(img, dh.firstChild);
+  } else {
+    rings.style.display='flex'; document.getElementById('dem').style.display='block';
+  }
   document.getElementById('dem').textContent=p.emoji;
   document.getElementById('dname').textContent=p.nick||p.name;
   document.getElementById('dsp').textContent=p.nick?p.name+(p.species?' · '+p.species:''):(p.species||'Species unknown');
   document.getElementById('dnotes').textContent=p.notes||'No notes yet. Tap to add!';
-  const d=du(p);
-  const wbtn=document.getElementById('wbtn-main');
-  if(d<=0) wbtn.classList.add('thirsty-pulse');
-  else wbtn.classList.remove('thirsty-pulse');
-  const s=NS.pp[cid];
-  const nc=document.getElementById('nc'),pill=document.getElementById('npill'),ncb=document.getElementById('ncbody');
-  if(s?.on){nc.className='nc on';pill.className='npill on';pill.textContent='✅ Active';ncb.textContent=`Every ${s.days} day${s.days>1?'s':''} at ${fmt12(s.time)} · fires on watering day`;}
-  else{nc.className='nc off';pill.className='npill off';pill.textContent='Not set';ncb.textContent='Tap to set — e.g. every 7 days at 9am';}
+  document.getElementById('photo-btn-label').textContent=photos.length?'New Photo':'Add Photo';
+
+  // Photo gallery
+  const photoSection=document.getElementById('photo-section');
+  const gallery=document.getElementById('photo-gallery');
+  if (photos.length) {
+    photoSection.style.display='block';
+    gallery.innerHTML=photos.map((ph,i)=>`
+      <div class="photo-thumb-wrap" onclick="openPhotoViewer(${i})">
+        ${i===0?'<div class="photo-latest-badge">Latest</div>':''}
+        <img class="photo-thumb ${i===0?'latest':''}" src="${ph.url}" alt="photo" loading="lazy"/>
+        <div class="photo-date">${fmtD(ph.date)}</div>
+      </div>`).join('');
+  } else { photoSection.style.display='none'; }
+
+  // Notification card
+  const s=NS.pp[cid], nc=document.getElementById('nc'), pill=document.getElementById('npill'), ncb=document.getElementById('ncbody');
+  if (s?.on) { nc.className='nc on'; pill.className='npill on'; pill.textContent='✅ Active'; ncb.textContent=`Every ${s.days} day${s.days>1?'s':''} at ${fmt12(s.time)} · fires on watering day`; }
+  else { nc.className='nc off'; pill.className='npill off'; pill.textContent='Not set'; ncb.textContent='Tap to set — e.g. every 7 days at 9am'; }
+
+  const d=du(p), wbtn=document.getElementById('wbtn-main');
+  d<=0 ? wbtn.classList.add('thirsty-pulse') : wbtn.classList.remove('thirsty-pulse');
+
   const ntxt=!p.lastWatered?'Now!':d<0?`${Math.abs(d)}d overdue`:d===0?'Today!':`In ${d}d`;
   const nc2=d<0?'var(--dg)':d<=0?'var(--wt2)':'var(--ac2)';
   document.getElementById('igrid').innerHTML=`
-    <div class="itile" onclick="oEF('lastWatered','Last Watered','date','${p.lastWatered||''}')">
-      <div class="ii">💧</div><div class="il">Last Watered</div>
-      <div class="iv">${p.lastWatered?fmtD(p.lastWatered):'Never'}</div><div class="ih">tap to edit</div>
-    </div>
-    <div class="itile">
-      <div class="ii">📅</div><div class="il">Next Watering</div>
-      <div class="iv" style="color:${nc2}">${ntxt}</div>
-    </div>
-    <div class="itile" onclick="oEF('freq','Frequency (days)','number','${p.freq}')">
-      <div class="ii">🔁</div><div class="il">Frequency</div>
-      <div class="iv">Every ${p.freq}d</div><div class="ih">tap to edit</div>
-    </div>
-    <div class="itile" onclick="oEF('sun','Sunlight','select-sun','${p.sun||''}')">
-      <div class="ii">☀️</div><div class="il">Sunlight</div>
-      <div class="iv">${p.sun||'—'}</div><div class="ih">tap to edit</div>
-    </div>
-    <div class="itile" onclick="oEF('location','Location','text','${(p.location||'').replace(/'/g,"\\'").replace(/"/g,'&quot;')}')">
-      <div class="ii">📍</div><div class="il">Location</div>
-      <div class="iv">${p.location||'<span style="color:var(--tx3)">Not set</span>'}</div><div class="ih">tap to edit</div>
-    </div>
+    <div class="itile" onclick="oEF('lastWatered','Last Watered','date','${p.lastWatered||''}')"><div class="ii">💧</div><div class="il">Last Watered</div><div class="iv">${p.lastWatered?fmtD(p.lastWatered):'Never'}</div><div class="ih">tap to edit</div></div>
+    <div class="itile"><div class="ii">📅</div><div class="il">Next Watering</div><div class="iv" style="color:${nc2}">${ntxt}</div></div>
+    <div class="itile" onclick="oEF('freq','Frequency (days)','number','${p.freq}')"><div class="ii">🔁</div><div class="il">Frequency</div><div class="iv">Every ${p.freq}d</div><div class="ih">tap to edit</div></div>
+    <div class="itile" onclick="oEF('sun','Sunlight','select-sun','${p.sun||''}')"><div class="ii">☀️</div><div class="il">Sunlight</div><div class="iv">${p.sun||'—'}</div><div class="ih">tap to edit</div></div>
+    <div class="itile" onclick="oEF('location','Location','text','${(p.location||'').replace(/'/g,"\\'").replace(/"/g,'&quot;')}')"><div class="ii">📍</div><div class="il">Location</div><div class="iv">${p.location||'<span style="color:var(--tx3)">Not set</span>'}</div><div class="ih">tap to edit</div></div>
     ${p.pot?`<div class="itile"><div class="ii">🪴</div><div class="il">Pot Size</div><div class="iv">${p.pot}</div></div>`:''}
     ${p.mood?`<div class="itile"><div class="ii">✨</div><div class="il">Vibe</div><div class="iv">${p.mood}</div></div>`:''}
     ${p.acquired?`<div class="itile"><div class="ii">🎂</div><div class="il">Acquired</div><div class="iv">${fmtD(p.acquired)}</div></div>`:''}
+    ${p.fertFreq?`<div class="itile"><div class="ii">🌿</div><div class="il">Fertilize</div><div class="iv">Every ${p.fertFreq}d</div></div>`:''}
   `;
+
+  // Health log
+  const health=(HEALTH[cid]||[]);
+  const healthColors={'💚 Thriving':'#6dbe45','🟡 Needs attention':'#e8c44a','🔴 Struggling':'#e06858','🌱 New growth':'#a8dc72','💜 Repotted':'#a78fd4','🪲 Pest found':'#e06858','💧 Overwatered':'#52b8e8','🍂 Yellowing':'#e8c44a'};
+  document.getElementById('d-healthlog').innerHTML=health.length
+    ?health.slice(0,5).map(h=>`<div class="hlog-item"><div class="hlog-dot" style="background:${healthColors[h.status]||'var(--ac)'}"></div><div class="hlog-info"><div class="hlog-status">${h.status}</div>${h.note?`<div class="hlog-note">${h.note}</div>`:''}</div><div class="hlog-date">${ago(h.date)}</div></div>`).join('')
+    :'<div style="color:var(--tx3);font-size:13px;">No health entries yet. Tap + Log to track how your plant is doing.</div>';
+
+  // Fertilizer log
+  const fertList=(FERT[cid]||[]);
+  document.getElementById('d-fertilizer').innerHTML=fertList.length
+    ?fertList.slice(0,3).map(f=>`<div class="hi"><div class="hdot" style="background:var(--ac)"></div><div class="hdate">🌿 Fertilized</div><div class="hago">${ago(f.date)}</div></div>`).join('')
+    +'<div style="font-size:12px;color:var(--tx3);margin-top:6px;">'+( p.fertFreq?`Set to every ${p.fertFreq} days`:'No schedule set'  )+'</div>'
+    :'<div style="color:var(--tx3);font-size:13px;">No fertilizer logs yet.</div>';
+
+  // Propagations
+  const propList=(PROPS[cid]||[]);
+  document.getElementById('d-props').innerHTML=propList.length
+    ?propList.map(pr=>`<div class="hi"><div class="hdot" style="background:var(--ac2)"></div><div class="hdate">🌱 ${pr.method||'Cutting'} · <span style="color:var(--ac)">${pr.status||'Growing'}</span></div><div class="hago">${ago(pr.date)}</div></div>`).join('')
+    :'<div style="color:var(--tx3);font-size:13px;">No propagation records yet.</div>';
+
+  // Watering history
   const hist=getH(cid);
   document.getElementById('dhistory').innerHTML=hist.length
     ?hist.map(h=>`<div class="hi"><div class="hdot"></div><div class="hdate">💧 ${fmtD(h)}</div><div class="hago">${ago(h)}</div><div class="hdel" onclick="delH('${h}')">✕</div></div>`).join('')
     :'<div style="color:var(--tx3);font-size:13px;padding:8px 0;">No watering history yet.</div>';
 }
 
-// ── WATER ──
-function waterNow(e){
+// ── PHOTO HANDLING ──
+function triggerPhotoUpload() { document.getElementById('photo-input').click(); }
+async function handlePhotoUpload(e) {
+  const file=e.target.files[0]; if(!file) return;
+  e.target.value='';
+  // Compress before upload
+  const compressed=await compressImage(file, 1200, 0.8);
+  toast('📸 Uploading photo…');
+  const result=await sbUploadPhoto(cid, compressed);
+  if (result) {
+    if (!PHOTOS[cid]) PHOTOS[cid]=[];
+    PHOTOS[cid].unshift(result);
+    saveLocal();
+    renderDetail();
+    renderHome();
+    toast('📸 Photo saved!');
+    // Check if photo reminder needed — schedule next one in 60 days
+    if (NS.photoReminders) schedulePhotoReminder(cid);
+  } else {
+    // Fallback: store as base64 locally if no cloud
+    const reader=new FileReader();
+    reader.onload=ev=>{
+      if(!PHOTOS[cid])PHOTOS[cid]=[];
+      PHOTOS[cid].unshift({url:ev.target.result,date:today()});
+      saveLocal(); renderDetail(); renderHome();
+      toast('📸 Photo saved locally');
+    };
+    reader.readAsDataURL(file);
+  }
+}
+
+async function compressImage(file, maxPx, quality) {
+  return new Promise(resolve=>{
+    const img=new Image(), url=URL.createObjectURL(file);
+    img.onload=()=>{
+      let w=img.width,h=img.height;
+      if (w>maxPx||h>maxPx) { const r=Math.min(maxPx/w,maxPx/h); w=Math.round(w*r); h=Math.round(h*r); }
+      const c=document.createElement('canvas'); c.width=w; c.height=h;
+      c.getContext('2d').drawImage(img,0,0,w,h);
+      URL.revokeObjectURL(url);
+      c.toBlob(blob=>resolve(new File([blob],file.name,{type:'image/jpeg'})),'image/jpeg',quality);
+    };
+    img.src=url;
+  });
+}
+
+function openPhotoViewer(startIdx) {
+  const photos=(PHOTOS[cid]||[]).sort((a,b)=>b.date>a.date?1:-1);
+  if (!photos.length) return;
+  const pv=document.getElementById('photo-viewer'); pv.classList.add('open');
+  const p=curP(); document.getElementById('pv-title').textContent=(p?.nick||p?.name||'Plant')+' Photos';
+  const strip=document.getElementById('pv-strip');
+  strip.innerHTML=photos.map((ph,i)=>`<img class="pv-thumb ${i===startIdx?'active':''}" src="${ph.url}" onclick="selectPhoto(${i})" alt="thumb"/>`).join('');
+  selectPhoto(startIdx);
+}
+function selectPhoto(i) {
+  const photos=(PHOTOS[cid]||[]).sort((a,b)=>b.date>a.date?1:-1);
+  document.getElementById('pv-main-img').src=photos[i].url;
+  document.getElementById('pv-date').textContent=fmtD(photos[i].date);
+  document.querySelectorAll('.pv-thumb').forEach((t,j)=>t.classList.toggle('active',j===i));
+}
+function closePhotoViewer() { document.getElementById('photo-viewer').classList.remove('open'); }
+
+// ── HEALTH LOG ──
+function openAddHealthLog() {
+  openMo('💚 Log Plant Health',`
+    <span class="mlbl">How is it looking?</span>
+    <select id="m-status">
+      <option value="💚 Thriving">💚 Thriving</option>
+      <option value="🌱 New growth">🌱 New growth</option>
+      <option value="🟡 Needs attention">🟡 Needs attention</option>
+      <option value="🍂 Yellowing">🍂 Yellowing</option>
+      <option value="💧 Overwatered">💧 Overwatered</option>
+      <option value="🪲 Pest found">🪲 Pest found</option>
+      <option value="🔴 Struggling">🔴 Struggling</option>
+      <option value="💜 Repotted">💜 Repotted</option>
+    </select>
+    <span class="mlbl">Note (optional)</span>
+    <textarea id="m-note" placeholder="Any details…"></textarea>
+  `,()=>{
+    const status=document.getElementById('m-status').value;
+    const note=document.getElementById('m-note').value.trim();
+    const entry={status,note,date:today()};
+    if(!HEALTH[cid])HEALTH[cid]=[];
+    HEALTH[cid].unshift(entry);
+    saveLocal();
+    sbSaveHealthLog(cid,entry).catch(()=>{});
+    renderDetail(); toast('Health logged 💚');
+  });
+}
+
+// ── FERTILIZER ──
+function openAddFertilizer() {
+  openMo('🌿 Log Fertilizer',`
+    <span class="mlbl">Date</span>
+    <input type="date" id="m-fdate" value="${today()}">
+    <span class="mlbl">Note (optional)</span>
+    <input type="text" id="m-fnote" placeholder="e.g. Half-strength liquid fertilizer">
+  `,()=>{
+    const date=document.getElementById('m-fdate').value||today();
+    const note=document.getElementById('m-fnote').value.trim();
+    const entry={date,note};
+    if(!FERT[cid])FERT[cid]=[];
+    FERT[cid].unshift(entry);
+    saveLocal();
+    sbSaveFertilizer(cid,entry).catch(()=>{});
+    renderDetail(); toast('Fertilizer logged 🌿');
+  });
+}
+
+// ── PROPAGATION ──
+function openAddProp() {
+  openMo('🌱 Log Propagation',`
+    <span class="mlbl">Method</span>
+    <select id="m-method"><option>Water cutting</option><option>Soil cutting</option><option>Division</option><option>Leaf cutting</option><option>Air layering</option><option>Seed</option></select>
+    <span class="mlbl">Status</span>
+    <select id="m-pstatus"><option value="Growing">🌱 Growing</option><option value="Rooted">✅ Rooted</option><option value="Planted">🪴 Planted</option><option value="Failed">❌ Failed</option></select>
+    <span class="mlbl">Date started</span>
+    <input type="date" id="m-pdate" value="${today()}">
+    <span class="mlbl">Note (optional)</span>
+    <input type="text" id="m-pnote" placeholder="e.g. Cutting from main stem">
+  `,()=>{
+    const entry={method:document.getElementById('m-method').value,status:document.getElementById('m-pstatus').value,date:document.getElementById('m-pdate').value||today(),note:document.getElementById('m-pnote').value.trim()};
+    if(!PROPS[cid])PROPS[cid]=[];
+    PROPS[cid].unshift(entry);
+    saveLocal();
+    sbSaveProp(cid,entry).catch(()=>{});
+    renderDetail(); toast('Propagation logged 🌱');
+  });
+}
+
+// ── WATER ACTIONS ──
+function waterNow(e) {
   if(e)ripple(e);
   const p=curP();if(!p)return;
   waterP(cid);
   if(e)confetti(e.clientX,e.clientY);
-  const dem=document.getElementById('dem');
-  dem.style.animation='none';void dem.offsetWidth;
-  dem.classList.add('watered');
-  setTimeout(()=>{dem.classList.remove('watered');dem.style.animation='';},800);
-  renderDetail();
-  toast('💧 '+(p.nick||p.name)+' is happy!','bl');
-  bump();
+  const dem=document.getElementById('dem'); dem.style.animation='none'; void dem.offsetWidth;
+  dem.classList.add('watered'); setTimeout(()=>{dem.classList.remove('watered');dem.style.animation='';},800);
+  renderDetail(); toast('💧 '+(p.nick||p.name)+' is happy!','bl'); bump();
 }
-function qWater(id,e){
-  if(e)ripple(e);
-  waterP(id);
-  if(e)confetti(e.clientX,e.clientY);
+function qWater(id,e) {
+  if(e)ripple(e); waterP(id); if(e)confetti(e.clientX,e.clientY);
   const card=document.getElementById('pc-'+id);
   if(card){card.classList.add('just-watered');setTimeout(()=>card.classList.remove('just-watered'),900);}
-  renderHome();
-  const p=P.find(x=>x.id===id);
-  toast('💧 '+(p?.nick||p?.name||'Plant')+' watered!','bl');
-  bump();
+  renderHome(); const p=P.find(x=>x.id===id); toast('💧 '+(p?.nick||p?.name||'Plant')+' watered!','bl'); bump();
 }
-function waterP(id){
+function waterP(id) {
   const p=P.find(x=>x.id===id);if(!p)return;
-  const t=today();p.lastWatered=t;
-  if(!H[id])H[id]=[];
-  if(!H[id].includes(t))H[id].unshift(t);
-  saveLocal();
-  schedAll();
-  // Sync to cloud async
-  sbSavePlant(p).catch(()=>{});
-  sbSaveHistory(id,t).catch(()=>{});
+  const t=today(); p.lastWatered=t;
+  if(!H[id])H[id]=[]; if(!H[id].includes(t))H[id].unshift(t);
+  saveLocal(); schedAll();
+  sbSavePlant(p).catch(()=>{}); sbSaveHistory(id,t).catch(()=>{});
 }
-function delH(ds){
+function delH(ds) {
   H[cid]=(H[cid]||[]).filter(d=>d!==ds);
   const p=curP();if(!p)return;
-  const s=getH(cid);p.lastWatered=s.length?s[0]:null;
-  saveLocal();
-  sbSavePlant(p).catch(()=>{});
-  renderDetail();
+  const s=getH(cid); p.lastWatered=s.length?s[0]:null;
+  saveLocal(); sbSavePlant(p).catch(()=>{}); renderDetail();
 }
-function bump(){
+function bump() {
   const t=today(),y=new Date(Date.now()-86400000).toISOString().split('T')[0];
   if(ST.last===t)return;
-  const prev=ST.n;
-  ST.n=ST.last===y?ST.n+1:1;ST.last=t;save();
-  if(ST.n>prev&&ST.n>0&&ST.n%5===0){setTimeout(()=>toast(`🔥 ${ST.n} day streak! You're on fire!`),400);}
+  const prev=ST.n; ST.n=ST.last===y?ST.n+1:1; ST.last=t; saveLocal();
+  if(ST.n>prev&&ST.n>0&&ST.n%5===0) setTimeout(()=>toast(`🔥 ${ST.n} day streak! You're on fire!`),400);
 }
-function delCur(){
+function delCur() {
   const p=curP();if(!p)return;
-  openMo('Remove Plant',`<p style="color:var(--tx2);font-size:14px;line-height:1.7;">Remove <strong style="color:var(--tx)">${p.nick||p.name}</strong> from your garden?</p>`,()=>{
-    P=P.filter(x=>x.id!==cid);delete H[cid];delete NS.pp[cid];
-    saveLocal();
-    sbDeletePlant(cid).catch(()=>{});
-    cancelP(cid);
-    showHome();toast('Plant removed 🍂');
+  openMo('Remove Plant',`<p style="color:var(--tx2);font-size:14px;line-height:1.7;">Remove <strong style="color:var(--tx)">${p.nick||p.name}</strong> from your garden?<br><span style="font-size:12px;">All photos, history, and logs will be deleted.</span></p>`,()=>{
+    P=P.filter(x=>x.id!==cid); delete H[cid]; delete NS.pp[cid]; delete HEALTH[cid]; delete FERT[cid]; delete PROPS[cid]; delete PHOTOS[cid];
+    saveLocal(); sbDeletePlant(cid).catch(()=>{}); cancelP(cid); showHome(); toast('Plant removed 🍂');
   },'🗑 Remove','var(--dg)');
 }
 function editCur(){showForm(cid);}
 
 // ── INLINE EDIT ──
-function oEF(field,label,type,cv){
-  const p=curP();
-  let html='';
+function oEF(field,label,type,cv) {
+  const p=curP(); let html='';
   if(type==='date') html=`<input type="date" id="mi" value="${cv||''}" style="margin-top:4px;">`;
   else if(type==='number') html=`<input type="number" id="mi" value="${cv||''}" min="1" max="365" style="margin-top:4px;">`;
-  else if(type==='select-sun'){
-    const opts=['Full Sun ☀️','Partial Sun 🌤','Indirect Light 💡','Low Light 🌑','Grow Light 💜'];
-    html=`<select id="mi" style="margin-top:4px;">${opts.map(o=>`<option ${o===cv?'selected':''}>${o}</option>`).join('')}</select>`;
-  }else html=`<input type="text" id="mi" value="${cv||''}" style="margin-top:4px;">`;
+  else if(type==='select-sun'){const opts=['Full Sun ☀️','Partial Sun 🌤','Indirect Light 💡','Low Light 🌑','Grow Light 💜'];html=`<select id="mi" style="margin-top:4px;">${opts.map(o=>`<option ${o===cv?'selected':''}>${o}</option>`).join('')}</select>`;}
+  else html=`<input type="text" id="mi" value="${cv||''}" style="margin-top:4px;">`;
   openMo(`Edit ${label}`,html,()=>{
     const val=document.getElementById('mi').value;
     if(field==='freq'){const n=parseInt(val);if(!n||n<1){toast('Enter a valid number');return false;}p.freq=n;}
-    else if(field==='lastWatered'){
-      p.lastWatered=val||null;
-      if(val){if(!H[cid])H[cid]=[];if(!H[cid].includes(val))H[cid].unshift(val);sbSaveHistory(cid,val).catch(()=>{});}
-    }else p[field]=val;
-    saveLocal();schedAll();
-    sbSavePlant(p).catch(()=>{});
-    renderDetail();toast('Updated ✨');
+    else if(field==='lastWatered'){p.lastWatered=val||null;if(val){if(!H[cid])H[cid]=[];if(!H[cid].includes(val))H[cid].unshift(val);sbSaveHistory(cid,val).catch(()=>{});}}
+    else p[field]=val;
+    saveLocal(); schedAll(); sbSavePlant(p).catch(()=>{}); renderDetail(); toast('Updated ✨');
   });
 }
-function openEditNotes(){
-  const p=curP();
-  openMo('📝 Notes',`<textarea id="mi" style="margin-top:4px;height:130px;">${p.notes||''}</textarea>`,()=>{
-    p.notes=document.getElementById('mi').value.trim();
-    saveLocal();sbSavePlant(p).catch(()=>{});renderDetail();toast('Saved ✨');
-  });
-}
-function openAddWater(){
-  openMo('💧 Add Watering Entry',`<input type="date" id="mi" value="${today()}" style="margin-top:4px;">`,()=>{
-    const val=document.getElementById('mi').value;if(!val)return false;
-    const p=curP();
-    if(!H[cid])H[cid]=[];
-    if(!H[cid].includes(val))H[cid].push(val);
-    if(!p.lastWatered||val>p.lastWatered)p.lastWatered=val;
-    saveLocal();schedAll();
-    sbSavePlant(p).catch(()=>{});
-    sbSaveHistory(cid,val).catch(()=>{});
-    renderDetail();toast('Entry added 💧','bl');
-  });
-}
+function openEditNotes(){const p=curP();openMo('📝 Notes',`<textarea id="mi" style="margin-top:4px;height:130px;">${p.notes||''}</textarea>`,()=>{p.notes=document.getElementById('mi').value.trim();saveLocal();sbSavePlant(p).catch(()=>{});renderDetail();toast('Saved ✨');});}
+function openAddWater(){openMo('💧 Add Watering',`<input type="date" id="mi" value="${today()}" style="margin-top:4px;">`,()=>{const val=document.getElementById('mi').value;if(!val)return false;const p=curP();if(!H[cid])H[cid]=[];if(!H[cid].includes(val))H[cid].push(val);if(!p.lastWatered||val>p.lastWatered)p.lastWatered=val;saveLocal();schedAll();sbSavePlant(p).catch(()=>{});sbSaveHistory(cid,val).catch(()=>{});renderDetail();toast('Added 💧','bl');});}
 function openEditLW(){oEF('lastWatered','Last Watered','date',curP()?.lastWatered||today());}
+
+// ════════════════════════════════════════
+//  STATS SCREEN
+// ════════════════════════════════════════
+function showStats() { renderStats(); showScr('stats'); }
+function renderStats() {
+  const el=document.getElementById('stats-content');
+  if (!P.length) { el.innerHTML=`<div class="empty"><span class="emj">📊</span><div class="etitle">No plants yet</div><div class="esub">Add some plants to see your garden stats</div></div>`; return; }
+  const totalWaterings=Object.values(H).reduce((s,arr)=>s+arr.length,0);
+  const wateredToday=P.filter(p=>p.lastWatered===today()).length;
+  const mostWatered=[...P].sort((a,b)=>(H[b.id]||[]).length-(H[a.id]||[]).length)[0];
+  const oldest=[...P].filter(p=>p.acquired).sort((a,b)=>a.acquired>b.acquired?1:-1)[0];
+  const photosTotal=Object.values(PHOTOS).reduce((s,arr)=>s+arr.length,0);
+  const healthTotal=Object.values(HEALTH).reduce((s,arr)=>s+arr.length,0);
+  // Watering counts for bar chart
+  const wateringCounts=[...P].map(p=>({name:p.nick||p.name,emoji:p.emoji,count:(H[p.id]||[]).length})).sort((a,b)=>b.count-a.count).slice(0,5);
+  const maxCount=wateringCounts[0]?.count||1;
+  // Upcoming birthdays (acquired dates)
+  const birthdays=[...P].filter(p=>p.acquired).map(p=>{
+    const acq=new Date(p.acquired+'T12:00:00');
+    const now=new Date(); const thisYear=new Date(now.getFullYear(),acq.getMonth(),acq.getDate());
+    if (thisYear<now) thisYear.setFullYear(now.getFullYear()+1);
+    const days=Math.ceil((thisYear-now)/86400000);
+    const years=now.getFullYear()-acq.getFullYear()+(thisYear.getFullYear()>now.getFullYear()?0:-1);
+    return {p,days,years};
+  }).sort((a,b)=>a.days-b.days).slice(0,5);
+
+  el.innerHTML=`
+    <div class="stat-card">
+      <div class="stat-card-title">🌿 Garden Overview</div>
+      <div class="stat-grid">
+        <div class="stat-box"><div class="stat-box-num">${P.length}</div><div class="stat-box-lbl">Total Plants</div></div>
+        <div class="stat-box"><div class="stat-box-num">${totalWaterings}</div><div class="stat-box-lbl">Total Waterings</div></div>
+        <div class="stat-box"><div class="stat-box-num">${wateredToday}</div><div class="stat-box-lbl">Watered Today</div></div>
+        <div class="stat-box"><div class="stat-box-num">🔥${ST.n}</div><div class="stat-box-lbl">Day Streak</div></div>
+        <div class="stat-box"><div class="stat-box-num">${photosTotal}</div><div class="stat-box-lbl">Photos Taken</div></div>
+        <div class="stat-box"><div class="stat-box-num">${healthTotal}</div><div class="stat-box-lbl">Health Logs</div></div>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-card-title">💧 Most Watered Plants</div>
+      <div class="bar-chart">
+        ${wateringCounts.map(w=>`
+          <div class="bar-row">
+            <div class="bar-label">${w.emoji} ${w.name}</div>
+            <div class="bar-track"><div class="bar-fill" style="width:${Math.round((w.count/maxCount)*100)}%"></div></div>
+            <div class="bar-count">${w.count}</div>
+          </div>`).join('')}
+      </div>
+    </div>
+
+    ${birthdays.length?`<div class="stat-card">
+      <div class="stat-card-title">🎂 Plant Anniversaries</div>
+      ${birthdays.map(b=>`<div class="birthday-row">
+        <div class="birthday-emoji">${b.p.emoji}</div>
+        <div class="birthday-info">
+          <div class="birthday-name">${b.p.nick||b.p.name}</div>
+          <div class="birthday-date">Turning ${b.years+1} in ${b.days} day${b.days!==1?'s':''} · Since ${fmtD(b.p.acquired)}</div>
+        </div>
+      </div>`).join('')}
+    </div>`:''}
+
+    ${mostWatered?`<div class="stat-card">
+      <div class="stat-card-title">🏆 Most Loved</div>
+      <div style="display:flex;align-items:center;gap:14px;margin-top:4px;">
+        <div style="font-size:44px;">${mostWatered.emoji}</div>
+        <div>
+          <div style="font-size:18px;font-weight:600;">${mostWatered.nick||mostWatered.name}</div>
+          <div style="font-size:13px;color:var(--tx2);margin-top:4px;">${(H[mostWatered.id]||[]).length} waterings total</div>
+          <div style="font-size:12px;color:var(--tx3);">${mostWatered.species||'Plant royalty 👑'}</div>
+        </div>
+      </div>
+    </div>`:''}
+  `;
+}
 
 // ════════════════════════════════════════
 //  SERVICE WORKER + NOTIFICATIONS
 // ════════════════════════════════════════
-async function registerSW(){
-  if(!('serviceWorker' in navigator))return;
-  try{ await navigator.serviceWorker.register('./sw.js'); }
-  catch(e){ console.warn('SW registration failed:',e); }
+async function registerSW() {
+  if (!('serviceWorker' in navigator)) return;
+  try { await navigator.serviceWorker.register('./sw.js'); } catch(e) {}
 }
-async function getSW(){
-  if(!('serviceWorker' in navigator))return null;
+async function getSW() {
+  if (!('serviceWorker' in navigator)) return null;
   const r=await navigator.serviceWorker.ready.catch(()=>null);
   return r?.active||null;
 }
-async function schedAll(){
-  if(!NS.on||!('Notification' in window)||Notification.permission!=='granted')return;
+async function schedAll() {
+  if (!NS.on||!('Notification' in window)||Notification.permission!=='granted') return;
   const sw=await getSW();
-  if(sw)sw.postMessage({type:'SCHED',P,H,NS});
+  if (sw) sw.postMessage({type:'SCHED',P,H,NS});
 }
-async function cancelP(plantId){
-  const sw=await getSW();
-  if(sw)sw.postMessage({type:'CANCEL_P',plantId});
+async function cancelP(plantId) { const sw=await getSW(); if(sw)sw.postMessage({type:'CANCEL_P',plantId}); }
+
+function schedulePhotoReminder(plantId) {
+  // Store the next photo reminder date — 60 days from now
+  if (!NS.photoReminders) return;
+  const nextDate=new Date(Date.now()+60*86400000).toISOString().split('T')[0];
+  if (!NS.photoReminderDates) NS.photoReminderDates={};
+  NS.photoReminderDates[plantId]=nextDate;
+  saveLocal();
 }
 
-// ── Notification banner ──
-function renderNB(){
+function renderNB() {
   const bar=document.getElementById('nbbar');
-  if(!('Notification' in window)){bar.style.display='none';return;}
+  if (!('Notification' in window)){bar.style.display='none';return;}
   const perm=Notification.permission;
-  if(perm==='granted'&&NS.on){bar.style.display='none';return;}
+  if (perm==='granted'&&NS.on){bar.style.display='none';return;}
   bar.style.display='flex';
-  if(perm==='denied'){
-    bar.className='nb bad';
-    document.getElementById('nbico').textContent='🚫';
-    document.getElementById('nbtitle').textContent='Notifications Blocked';
-    document.getElementById('nbtitle').style.color='var(--dg)';
-    document.getElementById('nbbody').textContent='Go to phone Settings → allow notifications for this app';
-  }else{
-    bar.className='nb ask';
-    document.getElementById('nbico').textContent='🔔';
-    document.getElementById('nbtitle').textContent='Enable Notifications';
-    document.getElementById('nbtitle').style.color='var(--wt2)';
-    document.getElementById('nbbody').textContent='Get reminders when your plants need water';
-  }
+  if (perm==='denied'){bar.className='nb bad';document.getElementById('nbico').textContent='🚫';document.getElementById('nbtitle').textContent='Notifications Blocked';document.getElementById('nbtitle').style.color='var(--dg)';document.getElementById('nbbody').textContent='Go to phone Settings → allow notifications for this app';}
+  else{bar.className='nb ask';document.getElementById('nbico').textContent='🔔';document.getElementById('nbtitle').textContent='Enable Notifications';document.getElementById('nbtitle').style.color='var(--wt2)';document.getElementById('nbbody').textContent='Get reminders when your plants need water';}
 }
 function nbTap(){showNotifs();}
 
-async function toggleGlobal(){
-  if(NS.on){
-    NS.on=false;saveLocal();
-    const sw=await getSW();if(sw)sw.postMessage({type:'CANCEL_ALL'});
-    renderNS();renderNB();toast('Notifications paused');
-  }else{
-    if(!('Notification' in window)){toast('Not supported on this browser','rd');return;}
+async function toggleGlobal() {
+  if (NS.on) {
+    NS.on=false; saveLocal(); const sw=await getSW(); if(sw)sw.postMessage({type:'CANCEL_ALL'});
+    renderNS(); renderNB(); toast('Notifications paused');
+  } else {
+    if (!('Notification' in window)){toast('Not supported','rd');return;}
     const perm=await Notification.requestPermission();
-    if(perm!=='granted'){toast('Blocked — check phone settings','rd');renderNS();return;}
-    NS.on=true;saveLocal();
-    await schedAll();
-    renderNS();renderNB();toast('🔔 Notifications enabled!');
+    if (perm!=='granted'){toast('Blocked — check phone settings','rd');renderNS();return;}
+    NS.on=true; saveLocal(); await schedAll(); renderNS(); renderNB(); toast('🔔 Notifications enabled!');
   }
 }
-function saveDT(){
-  NS.dt=document.getElementById('dtime').value;
-  saveLocal();schedAll();
-  sbSaveSchedule('__daily',{on:true,time:NS.dt}).catch(()=>{});
-  toast('Daily time saved ✨');
+
+function togglePhotoReminders() {
+  NS.photoReminders=!NS.photoReminders; saveLocal(); renderNS();
+  toast(NS.photoReminders?'📸 Photo reminders on!':'📸 Photo reminders off');
 }
+
+function saveDT() { NS.dt=document.getElementById('dtime').value; saveLocal(); schedAll(); sbSaveSchedule('__daily',{on:true,time:NS.dt}).catch(()=>{}); toast('Daily time saved ✨'); }
+
 function openPNM(){openPNMfor(cid);}
-function openPNMfor(pid){
+function openPNMfor(pid) {
   const p=P.find(x=>x.id===pid);if(!p)return;
   const s=NS.pp[pid]||{};
   const rm=s.on?`<div onclick="disablePN('${pid}');closeMo();" style="margin-top:14px;padding:11px 14px;background:rgba(224,104,88,.08);border:1px solid rgba(224,104,88,.2);border-radius:12px;font-size:13px;color:var(--dg);cursor:pointer;text-align:center;">🗑 Remove reminder</div>`:'';
   openMo(`🔔 ${p.emoji} ${p.nick||p.name}`,`
-    <p style="font-size:13px;color:var(--tx2);margin-bottom:12px;line-height:1.6;">You'll get a notification on the <strong style="color:var(--tx)">exact day</strong> this plant needs water, at the time you set.</p>
+    <p style="font-size:13px;color:var(--tx2);margin-bottom:12px;line-height:1.6;">Notification fires on the <strong style="color:var(--tx)">exact day</strong> this plant needs water, at the time you set.</p>
     <span class="mlbl">Remind every N days</span>
     <input type="number" id="mdays" value="${s.days||p.freq}" min="1" max="365" style="margin-bottom:4px;">
     <span class="mlbl">At what time</span>
@@ -1093,56 +1342,47 @@ function openPNMfor(pid){
     const time=document.getElementById('mtime').value;
     if(!days||days<1){toast('Enter valid days');return false;}
     if(!time){toast('Pick a time');return false;}
-    if(!NS.on||Notification.permission!=='granted'){
-      const perm=await Notification.requestPermission();
-      if(perm!=='granted'){toast('Enable notifications first','rd');return false;}
-      NS.on=true;
-    }
-    NS.pp[pid]={on:true,days,time};
-    saveLocal();await schedAll();
+    if(!NS.on||Notification.permission!=='granted'){const perm=await Notification.requestPermission();if(perm!=='granted'){toast('Enable notifications first','rd');return false;}NS.on=true;}
+    NS.pp[pid]={on:true,days,time}; saveLocal(); await schedAll();
     sbSaveSchedule(pid,{on:true,days,time}).catch(()=>{});
     if(cid===pid)renderDetail();
     if(document.getElementById('scr-notifs').classList.contains('on'))renderNS();
     toast(`🔔 Set! Every ${days}d at ${fmt12(time)}`);
   },'Save Reminder');
 }
-async function disablePN(pid){
-  if(NS.pp[pid])NS.pp[pid].on=false;
-  saveLocal();await cancelP(pid);
+async function disablePN(pid) {
+  if(NS.pp[pid])NS.pp[pid].on=false; saveLocal(); await cancelP(pid);
   sbSaveSchedule(pid,{on:false}).catch(()=>{});
   if(cid===pid)renderDetail();
   if(document.getElementById('scr-notifs').classList.contains('on'))renderNS();
   toast('Reminder removed');
 }
+
 function showNotifs(){renderNS();showScr('notifs');}
-function renderNS(){
+function renderNS() {
   const perm=('Notification' in window)?Notification.permission:'none';
   const on=NS.on&&perm==='granted';
   document.getElementById('gtog').className='ttrack'+(on?' on':'');
-  document.getElementById('gsub').textContent=on?'✅ Active — reminders will fire on schedule':perm==='denied'?'Blocked — check phone settings':'Tap to enable';
+  document.getElementById('gsub').textContent=on?'✅ Active':perm==='denied'?'Blocked — check phone settings':'Tap to enable';
   document.getElementById('dtime').value=NS.dt||'08:00';
+  const phTog=document.getElementById('photo-reminder-tog');
+  phTog.className='ttrack'+(NS.photoReminders?' on':'');
+  document.getElementById('photo-reminder-sub').textContent=NS.photoReminders?'On — every 2 months':'Off';
   const pb=document.getElementById('permbox');
-  if(perm==='granted') pb.innerHTML=`<div class="permbox ok">✅ Notifications are allowed on this device</div>`;
-  else if(perm==='denied') pb.innerHTML=`<div class="permbox bad">🚫 Blocked. Go to <strong>Settings → Notifications</strong> → find this app → Allow.</div>`;
-  else pb.innerHTML=`<div class="permbox warn">⚠️ Tap the toggle below to allow notifications.</div>`;
+  if(perm==='granted')pb.innerHTML=`<div class="permbox ok">✅ Notifications are allowed on this device</div>`;
+  else if(perm==='denied')pb.innerHTML=`<div class="permbox bad">🚫 Blocked. Go to <strong>Settings → Notifications</strong> → allow this app → Allow.</div>`;
+  else pb.innerHTML=`<div class="permbox warn">⚠️ Tap the toggle below to allow notifications on this device.</div>`;
   const list=document.getElementById('pplist');
   if(!P.length){list.innerHTML='<div style="color:var(--tx3);font-size:13px;padding-top:12px;">Add some plants first!</div>';return;}
-  list.innerHTML=P.map(p=>{
-    const s=NS.pp[p.id];const isOn=s?.on;
-    return`<div class="ppi">
-      <div class="ppie">${p.emoji}</div>
-      <div class="ppii"><div class="ppin">${p.nick||p.name}</div><div class="ppis">${isOn?`Every ${s.days}d at ${fmt12(s.time)}`:'No reminder set'}</div></div>
-      <button class="ppibtn ${isOn?'on':''}" onclick="openPNMfor('${p.id}')">${isOn?'✅ Edit':'+ Set'}</button>
-    </div>`;
-  }).join('');
+  list.innerHTML=P.map(p=>{const s=NS.pp[p.id];const isOn=s?.on;return`<div class="ppi"><div class="ppie">${p.emoji}</div><div class="ppii"><div class="ppin">${p.nick||p.name}</div><div class="ppis">${isOn?`Every ${s.days}d at ${fmt12(s.time)}`:'No reminder set'}</div></div><button class="ppibtn ${isOn?'on':''}" onclick="openPNMfor('${p.id}')">${isOn?'✅ Edit':'+ Set'}</button></div>`;}).join('');
 }
 
 // ════════════════════════════════════════
 //  FORM
 // ════════════════════════════════════════
 const EM=['🪴','🌵','🌱','🌿','🍃','🌾','🌳','🌲','🌴','🌺','🌸','🌹','🌻','🌼','💐','🍀','🎋','🎍','🪷','🍁','🌍','🌊','🍄','🦋','🦜','🌙','⭐','✨','🌈','💜','❤️','🩷','🧡','💛','💚','💙'];
-function showForm(eid2){
-  eid=eid2||null;const p=eid?P.find(x=>x.id===eid):null;
+function showForm(eid2) {
+  eid=eid2||null; const p=eid?P.find(x=>x.id===eid):null;
   document.getElementById('ftitle').textContent=p?'Edit Plant':'New Plant';
   document.getElementById('fn').value=p?p.name:'';
   document.getElementById('fnk').value=p?p.nick||'':'';
@@ -1154,8 +1394,10 @@ function showForm(eid2){
   document.getElementById('fmood').value=p?p.mood||'':'';
   document.getElementById('facq').value=p?p.acquired||'':'';
   document.getElementById('flw').value=p?p.lastWatered||'':today();
+  document.getElementById('ffert').value=p?p.fertFreq||'':'';
+  document.getElementById('fprop').value=p?p.propNotes||'':'';
   document.getElementById('fqcwrap').style.display='none';
-  sEmoji=p?p.emoji:'🪴';sFreq=p?p.freq:3;
+  sEmoji=p?p.emoji:'🪴'; sFreq=p?p.freq:3;
   document.getElementById('egrid').innerHTML=EM.map(e=>`<div class="eopt ${e===sEmoji?'sel':''}" onclick="pE(this,'${e}')">${e}</div>`).join('');
   document.querySelectorAll('.fqbtn').forEach(b=>b.classList.toggle('sel',parseInt(b.dataset.d)===sFreq));
   document.getElementById('fbk').onclick=eid?()=>showDetail(eid):showHome;
@@ -1164,35 +1406,36 @@ function showForm(eid2){
 function pE(el,e){document.querySelectorAll('.eopt').forEach(x=>x.classList.remove('sel'));el.classList.add('sel');sEmoji=e;}
 function selFQ(el){document.querySelectorAll('.fqbtn').forEach(b=>b.classList.remove('sel'));el.classList.add('sel');sFreq=parseInt(el.dataset.d);document.getElementById('fqcwrap').style.display='none';}
 function selFQC(){document.querySelectorAll('.fqbtn').forEach(b=>b.classList.remove('sel'));document.querySelector('[data-d="0"]').classList.add('sel');sFreq=0;document.getElementById('fqcwrap').style.display='block';}
-async function savePlant(){
+
+async function savePlant() {
   const name=document.getElementById('fn').value.trim();
   if(!name){toast('Enter a plant name 🌿');return;}
   let freq=sFreq;
   if(!freq){freq=parseInt(document.getElementById('fqc').value);if(!freq||freq<1){toast('Enter a valid interval');return;}}
   const data={
-    id:eid||uid(),name,nick:document.getElementById('fnk').value.trim(),
-    emoji:sEmoji,species:document.getElementById('fsp').value.trim(),freq,
-    sun:document.getElementById('fsun').value,pot:document.getElementById('fpot').value,
-    location:document.getElementById('floc').value.trim(),notes:document.getElementById('fnotes').value.trim(),
-    mood:document.getElementById('fmood').value,acquired:document.getElementById('facq').value,
+    id:eid||uid(), name, nick:document.getElementById('fnk').value.trim(),
+    emoji:sEmoji, species:document.getElementById('fsp').value.trim(), freq,
+    sun:document.getElementById('fsun').value, pot:document.getElementById('fpot').value,
+    location:document.getElementById('floc').value.trim(), notes:document.getElementById('fnotes').value.trim(),
+    mood:document.getElementById('fmood').value, acquired:document.getElementById('facq').value,
     lastWatered:document.getElementById('flw').value||null,
+    fertFreq:document.getElementById('ffert').value||null,
+    propNotes:document.getElementById('fprop').value.trim()||null,
     addedDate:eid?(P.find(p=>p.id===eid)||{}).addedDate||today():today()
   };
   if(data.lastWatered){if(!H[data.id])H[data.id]=[];if(!H[data.id].includes(data.lastWatered))H[data.id].unshift(data.lastWatered);}
   if(eid){const i=P.findIndex(p=>p.id===eid);if(i!==-1)P[i]=data;}else P.push(data);
-  saveLocal();
-  sbSavePlant(data).catch(()=>{});
-  if(data.lastWatered) sbSaveHistory(data.id, data.lastWatered).catch(()=>{});
+  saveLocal(); sbSavePlant(data).catch(()=>{});
+  if(data.lastWatered)sbSaveHistory(data.id,data.lastWatered).catch(()=>{});
   await schedAll();
-  toast(eid?'Updated! 🌿':'Added to your garden! 🌱');
-  showHome();
+  toast(eid?'Updated! 🌿':'Added to your garden! 🌱'); showHome();
 }
 
 // ════════════════════════════════════════
 //  SCHEDULE
 // ════════════════════════════════════════
 function showSched(){renderSched();showScr('sched');}
-function renderSched(){
+function renderSched() {
   const el=document.getElementById('schedlist');
   if(!P.length){el.innerHTML=`<div class="empty"><span class="emj">📅</span><div class="etitle">No plants yet</div></div>`;return;}
   let html='';
@@ -1200,23 +1443,9 @@ function renderSched(){
     const d=new Date();d.setDate(d.getDate()+i);
     const ds=d.toISOString().split('T')[0];
     const lbl=i===0?'🌿 Today':i===1?'☀️ Tomorrow':d.toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric'});
-    const pp=P.filter(p=>{
-      if(!p.lastWatered)return i===0;
-      const nxt=new Date(new Date(p.lastWatered+'T12:00:00').getTime()+p.freq*86400000);
-      return nxt.toISOString().split('T')[0]===ds;
-    });
+    const pp=P.filter(p=>{if(!p.lastWatered)return i===0;const nxt=new Date(new Date(p.lastWatered+'T12:00:00').getTime()+p.freq*86400000);return nxt.toISOString().split('T')[0]===ds;});
     if(!pp.length)continue;
-    html+=`<div class="sday">
-      <div class="sday-h"><div class="sday-n">${lbl}</div><div style="font-size:12px;color:var(--tx3)">${pp.length} plant${pp.length>1?'s':''}</div></div>
-      ${pp.map(p=>{
-        const done=p.lastWatered===today()&&i===0;
-        return`<div class="srow">
-          <div class="sem">${p.emoji}</div>
-          <div class="sin"><div class="snm">${p.nick||p.name}</div><div class="sfq">Every ${p.freq}d${NS.pp[p.id]?.on?' 🔔':''}</div></div>
-          <div class="stk ${done?'done':''}" onclick="qWater('${p.id}',event);renderSched();">${done?'✓':'💧'}</div>
-        </div>`;
-      }).join('')}
-    </div>`;
+    html+=`<div class="sday"><div class="sday-h"><div class="sday-n">${lbl}</div><div style="font-size:12px;color:var(--tx3)">${pp.length} plant${pp.length>1?'s':''}</div></div>${pp.map(p=>{const done=p.lastWatered===today()&&i===0;return`<div class="srow"><div class="sem">${p.emoji}</div><div class="sin"><div class="snm">${p.nick||p.name}</div><div class="sfq">Every ${p.freq}d${NS.pp[p.id]?.on?' 🔔':''}</div></div><div class="stk ${done?'done':''}" onclick="qWater('${p.id}',event);renderSched();">${done?'✓':'💧'}</div></div>`;}).join('')}</div>`;
   }
   el.innerHTML=html||`<div class="empty"><span class="emj">🎉</span><div class="etitle">All clear for 14 days!</div></div>`;
 }
@@ -1225,21 +1454,15 @@ function showTips(){showScr('tips');}
 // ════════════════════════════════════════
 //  MODAL
 // ════════════════════════════════════════
-function openMo(title,bodyHtml,fn,saveLabel='Save',saveBg=null){
-  document.getElementById('motitle').textContent=title;
-  document.getElementById('mobody').innerHTML=bodyHtml;
-  const sb=document.getElementById('mosave');sb.textContent=saveLabel;sb.style.background=saveBg||'';
-  moFn=fn;document.getElementById('mo').classList.add('open');
-  setTimeout(()=>{const i=document.querySelector('#mobody input,#mobody textarea,#mobody select');if(i)i.focus();},300);
-}
+function openMo(title,bodyHtml,fn,saveLabel='Save',saveBg=null){document.getElementById('motitle').textContent=title;document.getElementById('mobody').innerHTML=bodyHtml;const sb=document.getElementById('mosave');sb.textContent=saveLabel;sb.style.background=saveBg||'';moFn=fn;document.getElementById('mo').classList.add('open');setTimeout(()=>{const i=document.querySelector('#mobody input,#mobody textarea,#mobody select');if(i)i.focus();},300);}
 function moBg(e){if(e.target===document.getElementById('mo'))closeMo();}
 function closeMo(){document.getElementById('mo').classList.remove('open');document.getElementById('mosave').style.background='';moFn=null;}
 function moSave(){if(moFn){const r=moFn();if(r===false)return;}closeMo();}
 
 // ════════════════════════════════════════
-//  SAMPLE DATA — only if totally empty
+//  SAMPLE DATA
 // ════════════════════════════════════════
-function loadSamples(){
+function loadSamples() {
   if(P.length)return;
   const s=[
     {id:uid(),_s:1,name:'Monstera deliciosa',nick:'Monty',emoji:'🌿',species:'Monstera deliciosa',freq:7,sun:'Indirect Light 💡',location:'Living room',notes:'Loves humidity! Mist leaves weekly.',mood:'🌟 Star of the room',acquired:'2024-03-15',lastWatered:new Date(Date.now()-5*86400000).toISOString().split('T')[0],addedDate:today(),pot:'Large (10-14in)'},
@@ -1247,63 +1470,39 @@ function loadSamples(){
     {id:uid(),_s:1,name:'Boston Fern',nick:'Fernie',emoji:'🍃',species:'Nephrolepis exaltata',freq:3,sun:'Indirect Light 💡',location:'Bathroom shelf',notes:'Needs consistent moisture.',mood:'🌊 Moisture lover',acquired:'2024-01-20',lastWatered:new Date(Date.now()-4*86400000).toISOString().split('T')[0],addedDate:today(),pot:'Medium (6-10in)'},
     {id:uid(),_s:1,name:'Pothos',nick:'Percy',emoji:'🌱',species:'Epipremnum aureum',freq:7,sun:'Low Light 🌑',location:'Bedroom',notes:'Nearly indestructible!',mood:'💪 Survivor',acquired:'2023-06-10',lastWatered:today(),addedDate:today(),pot:'Small (4-6in)'},
   ];
-  P=s;s.forEach(p=>{H[p.id]=[p.lastWatered].filter(Boolean);});saveLocal();
+  P=s; s.forEach(p=>{H[p.id]=[p.lastWatered].filter(Boolean);}); saveLocal();
 }
 
-// ── SW listener ──
-if('serviceWorker' in navigator){
-  navigator.serviceWorker.addEventListener('message',e=>{
-    if(e.data?.type==='OPEN_PLANT')showDetail(e.data.plantId);
-  });
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.addEventListener('message', e => { if(e.data?.type==='OPEN_PLANT')showDetail(e.data.plantId); });
 }
-
 setInterval(()=>{if(NS.on&&Notification.permission==='granted')schedAll();},60000);
 
 // ════════════════════════════════════════
-//  BOOT — local first (instant), cloud second (background)
-//  Works fully offline. Cloud is bonus, not required.
+//  BOOT
 // ════════════════════════════════════════
 async function boot() {
-  // 1. Register SW (fails silently in preview — works on real HTTPS host)
   registerSW();
-
-  // 2. Show local data IMMEDIATELY — app is usable within milliseconds
   loadSamples();
   showHome();
   schedAll();
 
-  // 3. Skip cloud if we're running in a preview/local environment
   const isPreview = location.hostname.includes('claudeusercontent') ||
-                    location.hostname === 'localhost' ||
-                    location.hostname === '127.0.0.1';
-  if (isPreview) return; // Preview mode — local only, no cloud warnings
+                    location.hostname==='localhost' || location.hostname==='127.0.0.1';
+  if (isPreview) return;
 
-  // 4. Connect to Supabase in the background (non-blocking)
-  setTimeout(async () => {
+  setTimeout(async()=>{
     try {
-      showSyncBadge('🌿 Syncing…');
+      showSyncBadge('☁️ Connecting…');
       await sbSignIn();
-      if (!window._sbToken) { hideSyncBadge(); return; } // fallback mode
-
+      if (!window._sbToken) { hideSyncBadge(); return; }
       const gotCloud = await sbLoadAll();
-
-      if (gotCloud) {
-        renderHome();
-        schedAll();
-        showSyncBadge('☁️ Synced');
-        setTimeout(hideSyncBadge, 1500);
-      } else {
-        hideSyncBadge();
-        await sbMigrateLocal(); // push local plants up to cloud first time
-      }
-    } catch(err) {
-      hideSyncBadge(); // fail silently — app works fine with local data
-    }
-  }, 800); // slight delay so UI renders first
+      if (gotCloud) { renderHome(); schedAll(); showSyncBadge('☁️ Synced'); setTimeout(hideSyncBadge,1500); }
+      else { hideSyncBadge(); await sbMigrateLocal(); }
+    } catch(e) { hideSyncBadge(); }
+  }, 800);
 }
-
 boot();
 </script>
-
 </body>
 </html>
