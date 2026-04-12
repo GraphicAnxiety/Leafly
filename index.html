@@ -101,8 +101,8 @@ body{font-family:'Jost',sans-serif;background:var(--bg);color:var(--tx);}
 .qw:active{transform:scale(.85);background:rgba(82,184,232,.3);}
 .pc-bell{position:absolute;bottom:44px;right:11px;font-size:11px;opacity:.5;}
 /* WATER FLASH on card */
-@keyframes waterFlash{0%{background:rgba(82,184,232,.35);}100%{background:transparent;}}
-.pc.just-watered{animation:waterFlash .8s ease-out;}
+@keyframes waterFlash{0%{box-shadow:inset 0 0 0 3px rgba(82,184,232,.7);}100%{box-shadow:none;}}
+.pc.just-watered{animation:waterFlash .9s ease-out;}
 /* DETAIL */
 .dh{height:220px;display:flex;align-items:center;justify-content:center;position:relative;flex-shrink:0;overflow:hidden;background:linear-gradient(135deg,var(--sf2),var(--bg2));}
 .drings{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;}
@@ -111,9 +111,9 @@ body{font-family:'Jost',sans-serif;background:var(--bg);color:var(--tx);}
 @keyframes rp{0%,100%{transform:scale(1);opacity:.5;}50%{transform:scale(1.05);opacity:1;}}
 .dem{font-size:90px;z-index:1;animation:bob 3s ease-in-out infinite;transition:transform .2s;}
 @keyframes bob{0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);}}
-/* BOUNCE on water */
-@keyframes bigBounce{0%{transform:scale(1);}30%{transform:scale(1.35);}60%{transform:scale(.92);}80%{transform:scale(1.08);}100%{transform:scale(1);}}
-.dem.watered{animation:bigBounce .6s ease-out,bob 3s ease-in-out 1s infinite;}
+/* BOUNCE on water - emoji bounces then resumes bobbing */
+@keyframes bigBounce{0%{transform:translateY(0) scale(1);}20%{transform:translateY(-18px) scale(1.35);}50%{transform:translateY(4px) scale(.92);}70%{transform:translateY(-6px) scale(1.08);}100%{transform:translateY(0) scale(1);}}
+.dem.watered{animation:bigBounce .7s cubic-bezier(.34,1.56,.64,1);}
 .dbk{position:absolute;top:52px;left:18px;z-index:2;width:40px;height:40px;border-radius:50%;background:rgba(0,0,0,.5);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;font-size:18px;cursor:pointer;border:1px solid rgba(255,255,255,.08);}
 .ded{position:absolute;top:52px;right:18px;z-index:2;background:rgba(0,0,0,.5);backdrop-filter:blur(10px);border:1px solid rgba(109,190,69,.3);border-radius:20px;padding:8px 16px;font-size:13px;color:var(--ac);cursor:pointer;font-family:inherit;}
 .ddl{position:absolute;top:52px;right:90px;z-index:2;width:40px;height:40px;border-radius:50%;background:rgba(0,0,0,.5);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;font-size:16px;cursor:pointer;border:1px solid rgba(224,104,88,.25);}
@@ -124,8 +124,8 @@ body{font-family:'Jost',sans-serif;background:var(--bg);color:var(--tx);}
 .wbtn{flex:1;background:linear-gradient(135deg,var(--wt),#3a9fd4);border:none;border-radius:16px;padding:16px;font-size:15px;font-weight:500;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;font-family:inherit;box-shadow:0 4px 20px rgba(82,184,232,.25);transition:all .2s;}
 .wbtn:active{transform:scale(.97);}
 /* water button pulse when plant is thirsty */
-@keyframes thirstyPulse{0%,100%{box-shadow:0 4px 20px rgba(82,184,232,.25);}50%{box-shadow:0 4px 28px rgba(82,184,232,.55);}}
-.wbtn.thirsty-pulse{animation:thirstyPulse 2s ease-in-out infinite;}
+@keyframes thirstyPulse{0%,100%{box-shadow:0 4px 20px rgba(82,184,232,.25);}50%{box-shadow:0 4px 36px rgba(82,184,232,.65),0 0 0 6px rgba(82,184,232,.12);}}
+.wbtn.thirsty-pulse{animation:thirstyPulse 1.8s ease-in-out infinite;}
 .sqb{width:50px;background:var(--sf2);border:1px solid var(--bd);border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:20px;cursor:pointer;flex-shrink:0;}
 .sqb:active{background:var(--sf3);}
 /* NOTIF CARD */
@@ -311,7 +311,7 @@ body{font-family:'Jost',sans-serif;background:var(--bg);color:var(--tx);}
     <div class="stats">
       <div class="stile"><div class="snum" id="stot">0</div><div class="slbl">Plants</div></div>
       <div class="stile"><div class="snum" id="stdy">0</div><div class="slbl">Watered Today</div></div>
-      <div class="stile"><div class="snum" id="sstr" id="sstr">🔥0</div><div class="slbl">Streak</div></div>
+      <div class="stile"><div class="snum" id="sstr">🔥0</div><div class="slbl">Streak</div></div>
     </div>
     <div class="sec-head"><div class="sec-t">My Garden</div><div class="sec-l" onclick="showSched()">Schedule →</div></div>
     <div class="pgrid" id="pgrid"></div>
@@ -461,20 +461,265 @@ body{font-family:'Jost',sans-serif;background:var(--bg);color:var(--tx);}
 
 <script>
 // ════════════════════════════════════════
-//  DATA — uses SAME keys as previous version
-//  lfy_p / lfy_h / lfy_st / lfy_ns
-//  Her plants are safe.
+//  SUPABASE CONFIG
+// ════════════════════════════════════════
+const SUPA_URL = 'https://bnwbvcmdikjpxqfdkyzl.supabase.co';
+const SUPA_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJud2J2Y21kaWtqcHhxZmRreXpsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzYwMDAyNzAsImV4cCI6MjA5MTU3NjI3MH0.CorWdjFa2xOqeeJiP7EqZ0xpsEcFPOF5jOSm8hYbx_I';
+
+// ── Supabase helpers ──
+async function sbFetch(path, opts={}) {
+  const headers = {
+    'apikey': SUPA_KEY,
+    'Authorization': 'Bearer ' + (window._sbToken || SUPA_KEY),
+    'Content-Type': 'application/json',
+    'Prefer': opts.prefer || ''
+  };
+  const res = await fetch(SUPA_URL + path, { ...opts, headers });
+  if (!res.ok && res.status !== 404) {
+    const txt = await res.text().catch(()=>'');
+    console.warn('Supabase error', res.status, txt);
+  }
+  if (res.status === 204 || res.status === 201) return null;
+  return res.json().catch(()=>null);
+}
+
+// ── Anonymous sign-in — persistent device identity ──
+async function sbSignIn() {
+  // Reuse valid stored session
+  const stored = localStorage.getItem('lfy_sb_session');
+  if (stored) {
+    try {
+      const sess = JSON.parse(stored);
+      const payload = JSON.parse(atob(sess.access_token.split('.')[1]));
+      if (payload.exp * 1000 > Date.now() + 120000) {
+        window._sbToken = sess.access_token;
+        window._userId = sess.user?.id || sess.user_id;
+        return window._userId;
+      }
+      // Try refresh token
+      if (sess.refresh_token) {
+        const r = await fetch(SUPA_URL + '/auth/v1/token?grant_type=refresh_token', {
+          method: 'POST',
+          headers: { 'apikey': SUPA_KEY, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ refresh_token: sess.refresh_token })
+        });
+        if (r.ok) {
+          const fresh = await r.json();
+          if (fresh.access_token) {
+            window._sbToken = fresh.access_token;
+            window._userId = fresh.user?.id;
+            localStorage.setItem('lfy_sb_session', JSON.stringify(fresh));
+            return window._userId;
+          }
+        }
+      }
+    } catch(e) {}
+  }
+  // Sign in anonymously
+  try {
+    const res = await fetch(SUPA_URL + '/auth/v1/signup', {
+      method: 'POST',
+      headers: { 'apikey': SUPA_KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify({})
+    });
+    if (!res.ok) throw new Error('auth ' + res.status);
+    const data = await res.json();
+    if (data.access_token && data.user) {
+      window._sbToken = data.access_token;
+      window._userId = data.user.id;
+      localStorage.setItem('lfy_sb_session', JSON.stringify(data));
+      return window._userId;
+    }
+    throw new Error('no token');
+  } catch(e) {
+    // Fallback: stable local ID — app works fully offline
+    const localId = localStorage.getItem('lfy_local_uid') || ('dev_' + Date.now().toString(36));
+    localStorage.setItem('lfy_local_uid', localId);
+    window._userId = localId;
+    window._sbToken = null;
+    return localId;
+  }
+}
+
+// ════════════════════════════════════════
+//  DATA — localStorage (fast) + Supabase (cloud)
+//  Storage keys: lfy_p / lfy_h / lfy_st / lfy_ns
+//  Her existing plants are preserved.
 // ════════════════════════════════════════
 let P  = JSON.parse(localStorage.getItem('lfy_p')  || '[]');
 let H  = JSON.parse(localStorage.getItem('lfy_h')  || '{}');
 let ST = JSON.parse(localStorage.getItem('lfy_st') || '{"n":0,"last":""}');
 let NS = JSON.parse(localStorage.getItem('lfy_ns') || '{"on":false,"dt":"08:00","pp":{}}');
+let _syncing = false;
 
-function save(){
+// Save locally always — fast, instant
+function saveLocal() {
   localStorage.setItem('lfy_p',  JSON.stringify(P));
   localStorage.setItem('lfy_h',  JSON.stringify(H));
   localStorage.setItem('lfy_st', JSON.stringify(ST));
   localStorage.setItem('lfy_ns', JSON.stringify(NS));
+}
+
+// Save a single plant to Supabase
+async function sbSavePlant(plant) {
+  if (!window._userId) return;
+  const row = {
+    id: plant.id,
+    user_id: window._userId,
+    name: plant.name,
+    nick: plant.nick || null,
+    emoji: plant.emoji,
+    species: plant.species || null,
+    freq: plant.freq,
+    sun: plant.sun || null,
+    pot: plant.pot || null,
+    location: plant.location || null,
+    notes: plant.notes || null,
+    mood: plant.mood || null,
+    acquired: plant.acquired || null,
+    last_watered: plant.lastWatered || null,
+    added_date: plant.addedDate || null
+  };
+  await sbFetch('/rest/v1/plants', {
+    method: 'POST',
+    prefer: 'resolution=merge-duplicates',
+    body: JSON.stringify(row)
+  });
+}
+
+// Delete a plant from Supabase
+async function sbDeletePlant(plantId) {
+  if (!window._userId) return;
+  await sbFetch(`/rest/v1/plants?id=eq.${plantId}&user_id=eq.${window._userId}`, { method: 'DELETE' });
+  await sbFetch(`/rest/v1/watering_history?plant_id=eq.${plantId}&user_id=eq.${window._userId}`, { method: 'DELETE' });
+  await sbFetch(`/rest/v1/notif_schedules?plant_id=eq.${plantId}&user_id=eq.${window._userId}`, { method: 'DELETE' });
+}
+
+// Save watering history entry
+async function sbSaveHistory(plantId, dateStr) {
+  if (!window._userId) return;
+  await sbFetch('/rest/v1/watering_history', {
+    method: 'POST',
+    prefer: 'resolution=ignore-duplicates',
+    body: JSON.stringify({ plant_id: plantId, user_id: window._userId, watered_on: dateStr })
+  });
+}
+
+// Save notification schedule
+async function sbSaveSchedule(plantId, sched) {
+  if (!window._userId) return;
+  const id = window._userId + '_' + (plantId || 'daily');
+  await sbFetch('/rest/v1/notif_schedules', {
+    method: 'POST',
+    prefer: 'resolution=merge-duplicates',
+    body: JSON.stringify({
+      id,
+      user_id: window._userId,
+      plant_id: plantId || null,
+      days: sched.days || null,
+      time: sched.time || null,
+      enabled: sched.on !== false,
+      daily_time: NS.dt || '08:00'
+    })
+  });
+}
+
+// Load all data from Supabase (on startup)
+async function sbLoadAll() {
+  if (!window._userId) return false;
+  try {
+    // Load plants
+    const plants = await sbFetch(`/rest/v1/plants?user_id=eq.${window._userId}&order=added_date.asc`);
+    if (!plants || !plants.length) return false; // nothing in cloud yet
+
+    // Load history
+    const hist = await sbFetch(`/rest/v1/watering_history?user_id=eq.${window._userId}&order=watered_on.desc`);
+
+    // Load notif schedules
+    const scheds = await sbFetch(`/rest/v1/notif_schedules?user_id=eq.${window._userId}`);
+
+    // Map plants
+    P = plants.map(r => ({
+      id: r.id, name: r.name, nick: r.nick, emoji: r.emoji,
+      species: r.species, freq: r.freq, sun: r.sun, pot: r.pot,
+      location: r.location, notes: r.notes, mood: r.mood,
+      acquired: r.acquired, lastWatered: r.last_watered,
+      addedDate: r.added_date
+    }));
+
+    // Map history
+    H = {};
+    if (hist) {
+      hist.forEach(r => {
+        if (!H[r.plant_id]) H[r.plant_id] = [];
+        if (!H[r.plant_id].includes(r.watered_on)) H[r.plant_id].push(r.watered_on);
+      });
+    }
+
+    // Map notif schedules
+    if (scheds) {
+      scheds.forEach(r => {
+        if (r.plant_id) {
+          NS.pp[r.plant_id] = { on: r.enabled, days: r.days, time: r.time };
+        }
+        if (r.daily_time) NS.dt = r.daily_time;
+      });
+    }
+
+    saveLocal();
+    return true;
+  } catch(e) {
+    console.warn('Cloud load failed, using local data:', e.message);
+    return false;
+  }
+}
+
+// Upload any existing local plants to cloud (migration on first login)
+async function sbMigrateLocal() {
+  if (!window._userId || !P.length) return;
+  const existing = await sbFetch(`/rest/v1/plants?user_id=eq.${window._userId}&select=id`);
+  if (existing && existing.length > 0) return; // already have cloud data
+  // Upload all local plants
+  showSyncBadge('Syncing to cloud…');
+  for (const p of P) { await sbSavePlant(p); }
+  for (const [pid, dates] of Object.entries(H)) {
+    for (const d of dates) { await sbSaveHistory(pid, d); }
+  }
+  for (const [pid, s] of Object.entries(NS.pp)) {
+    if (s?.on) await sbSaveSchedule(pid, s);
+  }
+  showSyncBadge('✅ Synced!');
+  setTimeout(hideSyncBadge, 2000);
+}
+
+function showSyncBadge(msg) {
+  let el = document.getElementById('sync-badge');
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'sync-badge';
+    el.style.cssText = 'position:fixed;top:12px;right:12px;background:var(--sf2);border:1px solid var(--bd);border-radius:20px;padding:6px 14px;font-size:12px;color:var(--ac2);z-index:600;';
+    document.body.appendChild(el);
+  }
+  el.textContent = msg;
+  el.style.display = 'block';
+}
+function hideSyncBadge() {
+  const el = document.getElementById('sync-badge');
+  if (el) el.style.display = 'none';
+}
+
+// Combined save — local instantly, cloud async
+function save() {
+  saveLocal();
+}
+
+async function saveAndSync(plant, histDates) {
+  saveLocal();
+  if (!window._userId) return;
+  if (plant) await sbSavePlant(plant);
+  if (plant && histDates) {
+    for (const d of histDates) { await sbSaveHistory(plant.id, d); }
+  }
 }
 
 // ════════════════════════════════════════
@@ -521,27 +766,19 @@ function ripple(e){
 }
 
 // ════════════════════════════════════════
-//  CONFETTI — fires on watering
+//  CONFETTI
 // ════════════════════════════════════════
 const CF_COLORS=['#6dbe45','#a8dc72','#52b8e8','#e8c44a','#e06858','#d4f0a8','#8dd4f8','#fff'];
 function confetti(x,y){
   const wrap=document.getElementById('cfwrap');
   for(let i=0;i<38;i++){
-    const el=document.createElement('div');
-    el.className='cf';
+    const el=document.createElement('div');el.className='cf';
     const size=Math.random()*8+4;
     const color=CF_COLORS[Math.floor(Math.random()*CF_COLORS.length)];
-    const startX=x+( Math.random()-0.5)*160;
+    const startX=x+(Math.random()-0.5)*160;
     const dur=Math.random()*1.2+0.8;
     const delay=Math.random()*0.3;
-    el.style.cssText=`
-      left:${startX}px;top:${y}px;
-      width:${size}px;height:${size}px;
-      background:${color};
-      border-radius:${Math.random()>.5?'50%':'2px'};
-      animation-duration:${dur}s;
-      animation-delay:${delay}s;
-    `;
+    el.style.cssText=`left:${startX}px;top:${y}px;width:${size}px;height:${size}px;background:${color};border-radius:${Math.random()>.5?'50%':'2px'};animation-duration:${dur}s;animation-delay:${delay}s;`;
     wrap.appendChild(el);
     setTimeout(()=>el.remove(),(dur+delay)*1000+100);
   }
@@ -565,7 +802,6 @@ function renderHome(){
   document.getElementById('greet').textContent=greet();
   document.getElementById('hcnt').textContent=P.length;
   renderNB();
-  // health
   const happy=P.filter(p=>du(p)>0).length;
   const pct=P.length?Math.round((happy/P.length)*100):100;
   document.getElementById('ghpct').textContent=P.length?pct+'%':'—';
@@ -573,7 +809,6 @@ function renderHome(){
   const late=P.filter(p=>du(p)<0).length;
   const now2=P.filter(p=>du(p)===0).length;
   document.getElementById('ghsegs').innerHTML=`<div class="gh-seg"><span>🟢</span>${happy} happy</div><div class="gh-seg"><span>💧</span>${now2} thirsty</div><div class="gh-seg"><span>🔴</span>${late} overdue</div>`;
-  // banner
   const need=P.filter(p=>du(p)<=0);
   const tb=document.getElementById('tban');
   if(!need.length){
@@ -592,9 +827,7 @@ function renderHome(){
   }
   document.getElementById('stot').textContent=P.length;
   document.getElementById('stdy').textContent=P.filter(p=>p.lastWatered===today()).length;
-  const strEl=document.getElementById('sstr');
-  strEl.textContent='🔥'+ST.n;
-  // grid
+  document.getElementById('sstr').textContent='🔥'+ST.n;
   const grid=document.getElementById('pgrid');
   if(!P.length){
     grid.style.display='block';
@@ -629,27 +862,16 @@ function renderDetail(){
   document.getElementById('dname').textContent=p.nick||p.name;
   document.getElementById('dsp').textContent=p.nick?p.name+(p.species?' · '+p.species:''):(p.species||'Species unknown');
   document.getElementById('dnotes').textContent=p.notes||'No notes yet. Tap to add!';
-
-  // Thirsty pulse on water button
   const d=du(p);
   const wbtn=document.getElementById('wbtn-main');
   if(d<=0) wbtn.classList.add('thirsty-pulse');
   else wbtn.classList.remove('thirsty-pulse');
-
-  // Notif card
   const s=NS.pp[cid];
   const nc=document.getElementById('nc'),pill=document.getElementById('npill'),ncb=document.getElementById('ncbody');
-  if(s?.on){
-    nc.className='nc on';pill.className='npill on';pill.textContent='✅ Active';
-    ncb.textContent=`Every ${s.days} day${s.days>1?'s':''} at ${fmt12(s.time)} · fires on watering day`;
-  }else{
-    nc.className='nc off';pill.className='npill off';pill.textContent='Not set';
-    ncb.textContent='Tap to set — e.g. every 7 days at 9am';
-  }
-
+  if(s?.on){nc.className='nc on';pill.className='npill on';pill.textContent='✅ Active';ncb.textContent=`Every ${s.days} day${s.days>1?'s':''} at ${fmt12(s.time)} · fires on watering day`;}
+  else{nc.className='nc off';pill.className='npill off';pill.textContent='Not set';ncb.textContent='Tap to set — e.g. every 7 days at 9am';}
   const ntxt=!p.lastWatered?'Now!':d<0?`${Math.abs(d)}d overdue`:d===0?'Today!':`In ${d}d`;
   const nc2=d<0?'var(--dg)':d<=0?'var(--wt2)':'var(--ac2)';
-
   document.getElementById('igrid').innerHTML=`
     <div class="itile" onclick="oEF('lastWatered','Last Watered','date','${p.lastWatered||''}')">
       <div class="ii">💧</div><div class="il">Last Watered</div>
@@ -675,81 +897,76 @@ function renderDetail(){
     ${p.mood?`<div class="itile"><div class="ii">✨</div><div class="il">Vibe</div><div class="iv">${p.mood}</div></div>`:''}
     ${p.acquired?`<div class="itile"><div class="ii">🎂</div><div class="il">Acquired</div><div class="iv">${fmtD(p.acquired)}</div></div>`:''}
   `;
-
   const hist=getH(cid);
   document.getElementById('dhistory').innerHTML=hist.length
     ?hist.map(h=>`<div class="hi"><div class="hdot"></div><div class="hdate">💧 ${fmtD(h)}</div><div class="hago">${ago(h)}</div><div class="hdel" onclick="delH('${h}')">✕</div></div>`).join('')
     :'<div style="color:var(--tx3);font-size:13px;padding:8px 0;">No watering history yet.</div>';
 }
 
-// ── WATER ACTIONS ──
+// ── WATER ──
 function waterNow(e){
-  if(e) ripple(e);
+  if(e)ripple(e);
   const p=curP();if(!p)return;
   waterP(cid);
-  // confetti from button position
-  if(e) confetti(e.clientX, e.clientY);
-  // bounce the plant emoji
+  if(e)confetti(e.clientX,e.clientY);
   const dem=document.getElementById('dem');
-  dem.classList.remove('watered');
-  void dem.offsetWidth; // reflow to restart
+  dem.style.animation='none';void dem.offsetWidth;
   dem.classList.add('watered');
-  setTimeout(()=>dem.classList.remove('watered'),4000);
+  setTimeout(()=>{dem.classList.remove('watered');dem.style.animation='';},800);
   renderDetail();
-  toast('💧 '+( p.nick||p.name)+' is happy!','bl');
+  toast('💧 '+(p.nick||p.name)+' is happy!','bl');
   bump();
 }
-
 function qWater(id,e){
-  if(e) ripple(e);
+  if(e)ripple(e);
   waterP(id);
-  // confetti from tap position
-  if(e) confetti(e.clientX, e.clientY);
-  // flash the card
+  if(e)confetti(e.clientX,e.clientY);
   const card=document.getElementById('pc-'+id);
-  if(card){card.classList.add('just-watered');setTimeout(()=>card.classList.remove('just-watered'),800);}
+  if(card){card.classList.add('just-watered');setTimeout(()=>card.classList.remove('just-watered'),900);}
   renderHome();
   const p=P.find(x=>x.id===id);
   toast('💧 '+(p?.nick||p?.name||'Plant')+' watered!','bl');
   bump();
 }
-
 function waterP(id){
   const p=P.find(x=>x.id===id);if(!p)return;
   const t=today();p.lastWatered=t;
   if(!H[id])H[id]=[];
   if(!H[id].includes(t))H[id].unshift(t);
-  save();schedAll();
+  saveLocal();
+  schedAll();
+  // Sync to cloud async
+  sbSavePlant(p).catch(()=>{});
+  sbSaveHistory(id,t).catch(()=>{});
 }
-
 function delH(ds){
   H[cid]=(H[cid]||[]).filter(d=>d!==ds);
   const p=curP();if(!p)return;
   const s=getH(cid);p.lastWatered=s.length?s[0]:null;
-  save();renderDetail();
+  saveLocal();
+  sbSavePlant(p).catch(()=>{});
+  renderDetail();
 }
-
 function bump(){
   const t=today(),y=new Date(Date.now()-86400000).toISOString().split('T')[0];
   if(ST.last===t)return;
   const prev=ST.n;
   ST.n=ST.last===y?ST.n+1:1;ST.last=t;save();
-  // milestone toast
-  if(ST.n>prev&&ST.n>0&&ST.n%5===0){
-    setTimeout(()=>toast(`🔥 ${ST.n} day streak! You're on fire!`),400);
-  }
+  if(ST.n>prev&&ST.n>0&&ST.n%5===0){setTimeout(()=>toast(`🔥 ${ST.n} day streak! You're on fire!`),400);}
 }
-
 function delCur(){
   const p=curP();if(!p)return;
   openMo('Remove Plant',`<p style="color:var(--tx2);font-size:14px;line-height:1.7;">Remove <strong style="color:var(--tx)">${p.nick||p.name}</strong> from your garden?</p>`,()=>{
     P=P.filter(x=>x.id!==cid);delete H[cid];delete NS.pp[cid];
-    save();cancelP(cid);showHome();toast('Plant removed 🍂');
+    saveLocal();
+    sbDeletePlant(cid).catch(()=>{});
+    cancelP(cid);
+    showHome();toast('Plant removed 🍂');
   },'🗑 Remove','var(--dg)');
 }
 function editCur(){showForm(cid);}
 
-// ── INLINE FIELD EDITING ──
+// ── INLINE EDIT ──
 function oEF(field,label,type,cv){
   const p=curP();
   let html='';
@@ -759,21 +976,23 @@ function oEF(field,label,type,cv){
     const opts=['Full Sun ☀️','Partial Sun 🌤','Indirect Light 💡','Low Light 🌑','Grow Light 💜'];
     html=`<select id="mi" style="margin-top:4px;">${opts.map(o=>`<option ${o===cv?'selected':''}>${o}</option>`).join('')}</select>`;
   }else html=`<input type="text" id="mi" value="${cv||''}" style="margin-top:4px;">`;
-
   openMo(`Edit ${label}`,html,()=>{
     const val=document.getElementById('mi').value;
     if(field==='freq'){const n=parseInt(val);if(!n||n<1){toast('Enter a valid number');return false;}p.freq=n;}
     else if(field==='lastWatered'){
       p.lastWatered=val||null;
-      if(val){if(!H[cid])H[cid]=[];if(!H[cid].includes(val))H[cid].unshift(val);}
+      if(val){if(!H[cid])H[cid]=[];if(!H[cid].includes(val))H[cid].unshift(val);sbSaveHistory(cid,val).catch(()=>{});}
     }else p[field]=val;
-    save();schedAll();renderDetail();toast('Updated ✨');
+    saveLocal();schedAll();
+    sbSavePlant(p).catch(()=>{});
+    renderDetail();toast('Updated ✨');
   });
 }
 function openEditNotes(){
   const p=curP();
   openMo('📝 Notes',`<textarea id="mi" style="margin-top:4px;height:130px;">${p.notes||''}</textarea>`,()=>{
-    p.notes=document.getElementById('mi').value.trim();save();renderDetail();toast('Saved ✨');
+    p.notes=document.getElementById('mi').value.trim();
+    saveLocal();sbSavePlant(p).catch(()=>{});renderDetail();toast('Saved ✨');
   });
 }
 function openAddWater(){
@@ -783,36 +1002,32 @@ function openAddWater(){
     if(!H[cid])H[cid]=[];
     if(!H[cid].includes(val))H[cid].push(val);
     if(!p.lastWatered||val>p.lastWatered)p.lastWatered=val;
-    save();schedAll();renderDetail();toast('Entry added 💧','bl');
+    saveLocal();schedAll();
+    sbSavePlant(p).catch(()=>{});
+    sbSaveHistory(cid,val).catch(()=>{});
+    renderDetail();toast('Entry added 💧','bl');
   });
 }
-function openEditLW(){
-  oEF('lastWatered','Last Watered','date',curP()?.lastWatered||today());
-}
+function openEditLW(){oEF('lastWatered','Last Watered','date',curP()?.lastWatered||today());}
 
 // ════════════════════════════════════════
 //  SERVICE WORKER + NOTIFICATIONS
 // ════════════════════════════════════════
 async function registerSW(){
   if(!('serviceWorker' in navigator))return;
-  try{
-    await navigator.serviceWorker.register('./sw.js');
-  }catch(e){console.warn('SW registration failed:',e);}
+  try{ await navigator.serviceWorker.register('./sw.js'); }
+  catch(e){ console.warn('SW registration failed:',e); }
 }
-
 async function getSW(){
   if(!('serviceWorker' in navigator))return null;
   const r=await navigator.serviceWorker.ready.catch(()=>null);
   return r?.active||null;
 }
-
-// Send full schedule to SW — it handles all timing
 async function schedAll(){
   if(!NS.on||!('Notification' in window)||Notification.permission!=='granted')return;
   const sw=await getSW();
   if(sw)sw.postMessage({type:'SCHED',P,H,NS});
 }
-
 async function cancelP(plantId){
   const sw=await getSW();
   if(sw)sw.postMessage({type:'CANCEL_P',plantId});
@@ -841,33 +1056,26 @@ function renderNB(){
 }
 function nbTap(){showNotifs();}
 
-// ── Global toggle ──
 async function toggleGlobal(){
   if(NS.on){
-    NS.on=false;save();
+    NS.on=false;saveLocal();
     const sw=await getSW();if(sw)sw.postMessage({type:'CANCEL_ALL'});
     renderNS();renderNB();toast('Notifications paused');
   }else{
     if(!('Notification' in window)){toast('Not supported on this browser','rd');return;}
     const perm=await Notification.requestPermission();
-    if(perm!=='granted'){
-      toast('Blocked — check phone settings','rd');
-      renderNS();return;
-    }
-    NS.on=true;save();
+    if(perm!=='granted'){toast('Blocked — check phone settings','rd');renderNS();return;}
+    NS.on=true;saveLocal();
     await schedAll();
-    renderNS();renderNB();
-    toast('🔔 Notifications enabled!');
+    renderNS();renderNB();toast('🔔 Notifications enabled!');
   }
 }
-
-// ── Daily time ──
 function saveDT(){
   NS.dt=document.getElementById('dtime').value;
-  save();schedAll();toast('Daily time saved ✨');
+  saveLocal();schedAll();
+  sbSaveSchedule('__daily',{on:true,time:NS.dt}).catch(()=>{});
+  toast('Daily time saved ✨');
 }
-
-// ── Per-plant notif modal ──
 function openPNM(){openPNMfor(cid);}
 function openPNMfor(pid){
   const p=P.find(x=>x.id===pid);if(!p)return;
@@ -885,30 +1093,27 @@ function openPNMfor(pid){
     const time=document.getElementById('mtime').value;
     if(!days||days<1){toast('Enter valid days');return false;}
     if(!time){toast('Pick a time');return false;}
-
-    // ensure permission
     if(!NS.on||Notification.permission!=='granted'){
       const perm=await Notification.requestPermission();
       if(perm!=='granted'){toast('Enable notifications first','rd');return false;}
       NS.on=true;
     }
     NS.pp[pid]={on:true,days,time};
-    save();await schedAll();
+    saveLocal();await schedAll();
+    sbSaveSchedule(pid,{on:true,days,time}).catch(()=>{});
     if(cid===pid)renderDetail();
     if(document.getElementById('scr-notifs').classList.contains('on'))renderNS();
     toast(`🔔 Set! Every ${days}d at ${fmt12(time)}`);
   },'Save Reminder');
 }
-
 async function disablePN(pid){
   if(NS.pp[pid])NS.pp[pid].on=false;
-  save();await cancelP(pid);
+  saveLocal();await cancelP(pid);
+  sbSaveSchedule(pid,{on:false}).catch(()=>{});
   if(cid===pid)renderDetail();
   if(document.getElementById('scr-notifs').classList.contains('on'))renderNS();
   toast('Reminder removed');
 }
-
-// ── Notifs screen ──
 function showNotifs(){renderNS();showScr('notifs');}
 function renderNS(){
   const perm=('Notification' in window)?Notification.permission:'none';
@@ -918,25 +1123,22 @@ function renderNS(){
   document.getElementById('dtime').value=NS.dt||'08:00';
   const pb=document.getElementById('permbox');
   if(perm==='granted') pb.innerHTML=`<div class="permbox ok">✅ Notifications are allowed on this device</div>`;
-  else if(perm==='denied') pb.innerHTML=`<div class="permbox bad">🚫 Notifications are blocked. Go to <strong>Settings → Notifications</strong> → find this app → Allow.</div>`;
-  else pb.innerHTML=`<div class="permbox warn">⚠️ Tap the toggle below to allow notifications on this device.</div>`;
+  else if(perm==='denied') pb.innerHTML=`<div class="permbox bad">🚫 Blocked. Go to <strong>Settings → Notifications</strong> → find this app → Allow.</div>`;
+  else pb.innerHTML=`<div class="permbox warn">⚠️ Tap the toggle below to allow notifications.</div>`;
   const list=document.getElementById('pplist');
   if(!P.length){list.innerHTML='<div style="color:var(--tx3);font-size:13px;padding-top:12px;">Add some plants first!</div>';return;}
   list.innerHTML=P.map(p=>{
     const s=NS.pp[p.id];const isOn=s?.on;
     return`<div class="ppi">
       <div class="ppie">${p.emoji}</div>
-      <div class="ppii">
-        <div class="ppin">${p.nick||p.name}</div>
-        <div class="ppis">${isOn?`Every ${s.days}d at ${fmt12(s.time)}`:'No reminder set'}</div>
-      </div>
+      <div class="ppii"><div class="ppin">${p.nick||p.name}</div><div class="ppis">${isOn?`Every ${s.days}d at ${fmt12(s.time)}`:'No reminder set'}</div></div>
       <button class="ppibtn ${isOn?'on':''}" onclick="openPNMfor('${p.id}')">${isOn?'✅ Edit':'+ Set'}</button>
     </div>`;
   }).join('');
 }
 
 // ════════════════════════════════════════
-//  FORM — ADD / EDIT PLANT
+//  FORM
 // ════════════════════════════════════════
 const EM=['🪴','🌵','🌱','🌿','🍃','🌾','🌳','🌲','🌴','🌺','🌸','🌹','🌻','🌼','💐','🍀','🎋','🎍','🪷','🍁','🌍','🌊','🍄','🦋','🦜','🌙','⭐','✨','🌈','💜','❤️','🩷','🧡','💛','💚','💙'];
 function showForm(eid2){
@@ -978,7 +1180,10 @@ async function savePlant(){
   };
   if(data.lastWatered){if(!H[data.id])H[data.id]=[];if(!H[data.id].includes(data.lastWatered))H[data.id].unshift(data.lastWatered);}
   if(eid){const i=P.findIndex(p=>p.id===eid);if(i!==-1)P[i]=data;}else P.push(data);
-  save();await schedAll();
+  saveLocal();
+  sbSavePlant(data).catch(()=>{});
+  if(data.lastWatered) sbSaveHistory(data.id, data.lastWatered).catch(()=>{});
+  await schedAll();
   toast(eid?'Updated! 🌿':'Added to your garden! 🌱');
   showHome();
 }
@@ -1015,7 +1220,6 @@ function renderSched(){
   }
   el.innerHTML=html||`<div class="empty"><span class="emj">🎉</span><div class="etitle">All clear for 14 days!</div></div>`;
 }
-
 function showTips(){showScr('tips');}
 
 // ════════════════════════════════════════
@@ -1033,38 +1237,73 @@ function closeMo(){document.getElementById('mo').classList.remove('open');docume
 function moSave(){if(moFn){const r=moFn();if(r===false)return;}closeMo();}
 
 // ════════════════════════════════════════
-//  SAMPLE DATA — only loads if no plants
+//  SAMPLE DATA — only if totally empty
 // ════════════════════════════════════════
 function loadSamples(){
-  if(P.length)return; // existing plants safe — never overwrites
+  if(P.length)return;
   const s=[
     {id:uid(),_s:1,name:'Monstera deliciosa',nick:'Monty',emoji:'🌿',species:'Monstera deliciosa',freq:7,sun:'Indirect Light 💡',location:'Living room',notes:'Loves humidity! Mist leaves weekly.',mood:'🌟 Star of the room',acquired:'2024-03-15',lastWatered:new Date(Date.now()-5*86400000).toISOString().split('T')[0],addedDate:today(),pot:'Large (10-14in)'},
     {id:uid(),_s:1,name:'Cactus mix',nick:'Sandy',emoji:'🌵',species:'Cactaceae',freq:14,sun:'Full Sun ☀️',location:'Kitchen windowsill',notes:'Water sparingly!',mood:'🌵 Desert queen',acquired:'2023-11-01',lastWatered:new Date(Date.now()-10*86400000).toISOString().split('T')[0],addedDate:today(),pot:'Small (4-6in)'},
     {id:uid(),_s:1,name:'Boston Fern',nick:'Fernie',emoji:'🍃',species:'Nephrolepis exaltata',freq:3,sun:'Indirect Light 💡',location:'Bathroom shelf',notes:'Needs consistent moisture.',mood:'🌊 Moisture lover',acquired:'2024-01-20',lastWatered:new Date(Date.now()-4*86400000).toISOString().split('T')[0],addedDate:today(),pot:'Medium (6-10in)'},
     {id:uid(),_s:1,name:'Pothos',nick:'Percy',emoji:'🌱',species:'Epipremnum aureum',freq:7,sun:'Low Light 🌑',location:'Bedroom',notes:'Nearly indestructible!',mood:'💪 Survivor',acquired:'2023-06-10',lastWatered:today(),addedDate:today(),pot:'Small (4-6in)'},
   ];
-  P=s;s.forEach(p=>{H[p.id]=[p.lastWatered].filter(Boolean);});save();
+  P=s;s.forEach(p=>{H[p.id]=[p.lastWatered].filter(Boolean);});saveLocal();
 }
 
-// ── SW message listener ──
+// ── SW listener ──
 if('serviceWorker' in navigator){
   navigator.serviceWorker.addEventListener('message',e=>{
     if(e.data?.type==='OPEN_PLANT')showDetail(e.data.plantId);
   });
 }
 
-// ── Recheck every 60s while app is open ──
 setInterval(()=>{if(NS.on&&Notification.permission==='granted')schedAll();},60000);
 
-// ── BOOT ──
-try {
+// ════════════════════════════════════════
+//  BOOT — local first (instant), cloud second (background)
+//  Works fully offline. Cloud is bonus, not required.
+// ════════════════════════════════════════
+async function boot() {
+  // 1. Register SW (fails silently in preview — works on real HTTPS host)
   registerSW();
+
+  // 2. Show local data IMMEDIATELY — app is usable within milliseconds
   loadSamples();
   showHome();
   schedAll();
-} catch(err) {
-  document.body.innerHTML = '<div style="padding:40px;font-family:sans-serif;color:#a8dc72;background:#0c1a0c;min-height:100vh;"><h2>🌿 Leafy</h2><p style="margin-top:16px;color:#8aaa72;">Loading error: ' + err.message + '</p><p style="margin-top:12px;color:#5a7848;font-size:13px;">Please hard refresh the page.</p></div>';
+
+  // 3. Skip cloud if we're running in a preview/local environment
+  const isPreview = location.hostname.includes('claudeusercontent') ||
+                    location.hostname === 'localhost' ||
+                    location.hostname === '127.0.0.1';
+  if (isPreview) return; // Preview mode — local only, no cloud warnings
+
+  // 4. Connect to Supabase in the background (non-blocking)
+  setTimeout(async () => {
+    try {
+      showSyncBadge('🌿 Syncing…');
+      await sbSignIn();
+      if (!window._sbToken) { hideSyncBadge(); return; } // fallback mode
+
+      const gotCloud = await sbLoadAll();
+
+      if (gotCloud) {
+        renderHome();
+        schedAll();
+        showSyncBadge('☁️ Synced');
+        setTimeout(hideSyncBadge, 1500);
+      } else {
+        hideSyncBadge();
+        await sbMigrateLocal(); // push local plants up to cloud first time
+      }
+    } catch(err) {
+      hideSyncBadge(); // fail silently — app works fine with local data
+    }
+  }, 800); // slight delay so UI renders first
 }
+
+boot();
 </script>
+
 </body>
 </html>
